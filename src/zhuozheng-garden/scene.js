@@ -116,7 +116,7 @@ export function createScene(initialContext = {}) {
       width,
       height,
       0,
-      height * (immersive ? 0 : width < 650 ? 0.09 : 0.015),
+      height * (width < 650 ? 0.09 : 0.015),
       width,
       height,
     );
@@ -169,7 +169,6 @@ export function createScene(initialContext = {}) {
   function setImmersive(value) {
     immersive = value;
     exhibitUI?.setImmersive(value);
-    resize();
   }
 
   function cancelTween() {

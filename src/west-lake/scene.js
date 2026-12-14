@@ -251,6 +251,14 @@ export async function createWestLakeScene(container, onMotionChange, onLightingC
     nightSky: SCENE_COLORS.nightSky, daySky: SCENE_COLORS.daySky, duskSky: SCENE_COLORS.duskSky, nightFog: SCENE_COLORS.nightFog, dayFog: SCENE_COLORS.dayFog,
     nightAmbient: '#7899bc', dayAmbient: '#e9e9d9', nightGround: '#142b35', dayGround: '#294b46', lowSun: '#ffc17b', noonSun: '#fff1dc',
   }).map(([key, color]) => [key, new THREE.Color(color)]));
+  const { deep, pale, glintStrength, light: waterLight } = terrain.waterMaterial.uniforms;
+  const originalWater = { deep: deep.value.clone(), pale: pale.value.clone() };
+  const sunsetWater = {
+    dayDeep: new THREE.Color('#167683'),
+    dayPale: new THREE.Color('#68d9d0'),
+    nightDeep: new THREE.Color('#332449'),
+    nightPale: new THREE.Color('#ff51a7'),
+  };
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = 0.055;
@@ -283,13 +291,18 @@ export async function createWestLakeScene(container, onMotionChange, onLightingC
 
   function updateLighting() {
     const palette = getSceneTheme();
+    const lightColors = palette.sunset ?? colors;
     colors.daySky.set(palette.daySky);
     colors.nightSky.set(palette.nightSky);
     colors.duskSky.set(palette.duskSky);
     colors.dayFog.set(palette.dayFog);
     colors.nightFog.set(palette.nightFog);
     renderer.shadowMap.enabled = !cleanMode && !immersiveMode;
-    terrain.waterMaterial.uniforms.glintStrength.value = cleanMode || immersiveMode ? 0 : 1;
+    glintStrength.value = cleanMode || immersiveMode ? 0 : 1;
+    if (!palette.sunset) {
+      deep.value.copy(originalWater.deep);
+      pale.value.copy(originalWater.pale);
+    }
     if (cleanMode || immersiveMode) {
       scene.background.set(palette.neutral);
       scene.fog = null;
@@ -298,7 +311,11 @@ export async function createWestLakeScene(container, onMotionChange, onLightingC
       ambient.intensity = 3;
       sunlight.intensity = 0;
       moonlight.intensity = 0;
-      terrain.waterMaterial.uniforms.light.value = 1;
+      if (palette.sunset) {
+        deep.value.copy(sunsetWater.dayDeep);
+        pale.value.copy(sunsetWater.dayPale);
+      }
+      waterLight.value = 1;
       renderer.toneMappingExposure = 1.25;
       return;
     }
@@ -306,17 +323,24 @@ export async function createWestLakeScene(container, onMotionChange, onLightingC
     const { daylight, twilight, moonlight: moonStrength, sun, moon, time, period } = state;
     sunlight.position.fromArray(skyDirection(sun)).multiplyScalar(45);
     sunlight.intensity = 3.5 * clamp(sun.altitude / 16, 0, 1);
-    sunlight.color.copy(colors.noonSun).lerp(colors.lowSun, twilight * 0.8);
+    sunlight.color.copy(lightColors.noonSun).lerp(lightColors.lowSun, twilight * 0.8);
     moonlight.position.fromArray(skyDirection(moon)).multiplyScalar(45);
     moonlight.intensity = moonStrength * 1.6;
+    moonlight.color.set(palette.sunset?.moon ?? '#a9c5e5');
     const exhibitLight = getExhibitionLight(daylight);
-    ambient.color.copy(colors.nightAmbient).lerp(colors.dayAmbient, exhibitLight.ambientMix);
-    ambient.groundColor.copy(colors.nightGround).lerp(colors.dayGround, exhibitLight.ambientMix);
-    ambient.intensity = exhibitLight.ambientIntensity;
+    const colorMix = palette.sunset ? daylight : exhibitLight.ambientMix;
+    ambient.color.copy(lightColors.nightAmbient).lerp(lightColors.dayAmbient, colorMix);
+    ambient.groundColor.copy(lightColors.nightGround).lerp(lightColors.dayGround, colorMix);
+    ambient.intensity = exhibitLight.ambientIntensity * (palette.sunset ? 0.72 + 0.28 * daylight : 1);
     scene.background.copy(colors.nightSky).lerp(colors.daySky, daylight).lerp(colors.duskSky, twilight * 0.35);
     scene.fog = fog;
     fog.color.copy(colors.nightFog).lerp(colors.dayFog, exhibitLight.fogMix);
-    terrain.waterMaterial.uniforms.light.value = exhibitLight.waterLight;
+    waterLight.value = exhibitLight.waterLight;
+    if (palette.sunset) {
+      deep.value.copy(sunsetWater.nightDeep).lerp(sunsetWater.dayDeep, daylight);
+      pale.value.copy(sunsetWater.nightPale).lerp(sunsetWater.dayPale, daylight);
+      glintStrength.value = 1 + 0.38 * (1 - daylight);
+    }
     renderer.toneMappingExposure = 1.55 - 0.15 * daylight;
     onLightingChange({ time, period });
   }

@@ -6,15 +6,6 @@
   text-rendering: optimizeLegibility;
 }
 
-.xingping-sights-toggle {
-  border-color: var(--atlas-line, #d1c9b8);
-  color: var(--atlas-ink, #233e34);
-  background: var(--atlas-panel, rgba(250, 247, 238, 0.94));
-}
-.xingping-view-panel {
-  border-color: var(--atlas-line, #d1c9b8);
-  background: var(--atlas-panel, rgba(250, 247, 238, 0.94));
-}
 .xingping-view-button {
   border-top-color: var(--atlas-line, #d1c9b8);
   color: var(--atlas-muted, #536259);
@@ -189,52 +180,16 @@ button {
 .xingping-sights-heading {
   margin-top: 15px;
 }
-.xingping-view-button {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  width: 100%;
-  min-height: 39px;
-  padding: 0 2px;
-  border: 0;
-  border-top: 1px solid rgba(242, 239, 220, 0.24);
-  color: rgba(243, 240, 223, 0.65);
-  background: transparent;
-  text-align: left;
-  cursor: pointer;
-  transition:
-    color 0.2s ease,
-    padding 0.2s ease;
-}
-.xingping-view-button:hover,
-.xingping-view-button:focus-visible,
-.xingping-view-button.is-active {
-  padding-left: 8px;
-  color: #f3f0df;
-}
-.xingping-view-button:focus-visible,
-.xingping-sights-toggle:focus-visible {
+.xingping-view-button:focus-visible {
   outline: 1px solid var(--atlas-gold);
   outline-offset: 2px;
 }
-.xingping-view-no {
-  color: var(--atlas-gold);
-  font-size: 9px;
-  letter-spacing: 0.12em;
-}
-.xingping-view-button > span:nth-child(2) {
-  font:
-    13px/1 'Songti SC',
-    'STSong',
-    serif;
-  letter-spacing: 0.08em;
-}
 .xingping-view-arrow {
-  margin-left: auto;
   color: var(--atlas-gold);
   opacity: 0;
 }
 .xingping-view-button.is-active .xingping-view-arrow,
+.xingping-view-button:focus-visible .xingping-view-arrow,
 .xingping-view-button:hover .xingping-view-arrow {
   opacity: 1;
 }
@@ -244,9 +199,6 @@ button {
   color: rgba(220, 229, 218, 0.72);
   font-size: 9px;
   line-height: 1.65;
-}
-.xingping-sights-toggle {
-  display: none;
 }
 .xingping-poi-marker {
   position: absolute;
@@ -349,71 +301,6 @@ button {
     max-height: none;
     overflow: visible;
   }
-  .xingping-sights-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 132px;
-    min-height: 38px;
-    margin-left: auto;
-    padding: 0 12px;
-    border: 1px solid rgba(229, 206, 140, 0.58);
-    color: #f3f0df;
-    background: rgba(26, 51, 52, 0.86);
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    cursor: pointer;
-  }
-  .xingping-sights-toggle i {
-    color: var(--atlas-gold);
-    font-size: 14px;
-    font-style: normal;
-  }
-  .xingping-view-panel {
-    display: none;
-    max-height: min(56vh, 390px);
-    margin-top: 7px;
-    padding: 12px;
-    overflow-y: auto;
-    border: 1px solid rgba(229, 206, 140, 0.45);
-    background: rgba(26, 51, 52, 0.93);
-  }
-  .xingping-view-nav.is-open .xingping-view-panel {
-    display: block;
-  }
-  .xingping-view-main {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px;
-  }
-  .xingping-view-main .xingping-view-button,
-  .xingping-poi-list .xingping-view-button {
-    min-height: 34px;
-    padding-inline: 8px;
-    border: 1px solid rgba(242, 239, 220, 0.24);
-    background: var(--atlas-card);
-  }
-  .xingping-poi-list {
-    display: flex;
-    gap: 5px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .xingping-poi-list::-webkit-scrollbar {
-    display: none;
-  }
-  .xingping-poi-list .xingping-view-button {
-    flex: none;
-    width: auto;
-  }
-  .xingping-view-button .xingping-view-no,
-  .xingping-view-button .xingping-view-arrow {
-    display: none;
-  }
-  .xingping-view-button > span:nth-child(2) {
-    font-size: 10px;
-    white-space: nowrap;
-  }
   .xingping-view-heading {
     font-size: 8px;
   }
@@ -434,16 +321,6 @@ button {
 #xingping-app {
   background: var(--atlas-scene-paper);
   color: var(--atlas-ink, #233e34);
-}
-.xingping-sights-toggle,
-.xingping-view-panel {
-  border-color: var(--atlas-line, #d1c9b8);
-  background: var(--atlas-panel, rgba(250, 247, 238, 0.94));
-  color: var(--atlas-ink, #233e34);
-}
-.xingping-view-button {
-  border-top-color: var(--atlas-line, #d1c9b8);
-  color: var(--atlas-muted, #536259);
 }
 .xingping-poi-marker {
   border-color: var(--atlas-line, #d1c9b8);

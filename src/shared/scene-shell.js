@@ -66,20 +66,13 @@ export function createSceneShell({
 }
 
 /** Update projection and renderer dimensions without changing camera position/target. */
-export function resizeSceneViewport({ container, camera, renderer, labels, immersive = false }) {
+export function resizeSceneViewport({ container, camera, renderer, labels }) {
   if (!container?.clientWidth || !container?.clientHeight) return false;
   const width = container.clientWidth;
   const height = container.clientHeight;
   camera.aspect = width / height;
   camera.fov = width < 650 ? 52 : 40;
-  camera.setViewOffset(
-    width,
-    height,
-    0,
-    height * (immersive ? 0 : width < 650 ? 0.1 : 0.015),
-    width,
-    height,
-  );
+  camera.setViewOffset(width, height, 0, height * (width < 650 ? 0.1 : 0.015), width, height);
   camera.updateProjectionMatrix();
   renderer.setSize(width, height, false);
   labels?.setSize(width, height);

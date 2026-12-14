@@ -213,6 +213,139 @@ export const sources = {
     ['五云楼位置参考：OpenStreetMap ↗', 'https://www.openstreetmap.org/relation/11959139'],
     ['地图版权：© OpenStreetMap 贡献者 ↗', 'https://www.openstreetmap.org/copyright'],
   ],
+  'palace-museum': [
+    ['开放区域图与院落关系：故宫博物院导览 ↗', 'https://www.dpm.org.cn/Visit.html'],
+    ['宫城尺度：故宫博物院建筑介绍 ↗', 'https://www.dpm.org.cn/explore/buildings.html'],
+    ['护城河与条石驳岸：故宫博物院 ↗', 'https://www.dpm.org.cn/explore/building/236508.html'],
+    [
+      '午门前暗沟：故宫学刊 ↗',
+      'https://www.dpm.org.cn/Uploads/File/2020/11/13/u5fae2130be13f.pdf#page=9',
+    ],
+    ['慈宁宫花园尺度与格局：故宫博物院 ↗', 'https://www.dpm.org.cn/explore/building/236536.html'],
+    ['南城墙断面、步道与垛口：故宫博物院 ↗', 'https://www.dpm.org.cn/explore/building/236441.html'],
+    ['午门形制：故宫博物院 ↗', 'https://www.dpm.org.cn/explore/building/236454.html'],
+    [
+      '午门前廊房与侧门：全景故宫 ↗',
+      'https://pano.dpm.org.cn/#/panorama?regionId=47&secondAreaId=42&vpId=2942&sphPicId=1942933175213539328',
+    ],
+    ['太和门广场与内金水河：故宫博物院 ↗', 'https://www.dpm.org.cn/explore/building/236439.html'],
+    [
+      '贞度门、昭德门与太和门两侧连庑：故宫官方资料 ↗',
+      'https://www.dpm.org.cn/Uploads/pdf/1564/T00070_00.pdf',
+    ],
+    [
+      '太和门须弥座、御路与踏道：全景故宫 ↗',
+      'https://pano.dpm.org.cn/#/panorama?regionId=47&secondAreaId=9&vpId=2805&sphPicId=2054726937329111058',
+    ],
+    ['五座内金水桥：故宫博物院 ↗', 'https://www.dpm.org.cn/architectural_art/246281.html'],
+    [
+      '内金水桥石栏与望柱：全景故宫 ↗',
+      'https://pano.dpm.org.cn/#/panorama?regionId=47&secondAreaId=15&vpId=2795&sphPicId=2054726937354276873',
+    ],
+    ['三台形制：故宫博物院 ↗', 'https://www.dpm.org.cn/lemmas/244152.html'],
+    ['太和殿台基高度：故宫博物院 ↗', 'https://www.dpm.org.cn/explore/building/236465.html'],
+    [
+      '中左门、中右门与卡墙分院：故宫官方研究 ↗',
+      'https://www.dpm.org.cn/Uploads/pdf/1887/T00003_00.pdf',
+    ],
+    [
+      '三大殿与两侧门位置：故宫官方研究 ↗',
+      'https://www.dpm.org.cn/Uploads/File/2020/10/23/u5f9255173a228.pdf',
+    ],
+    ['太和殿面阔与进深：故宫官方资料 ↗', 'https://www.dpm.org.cn/Uploads/pdf/1564/T00016_00.pdf'],
+    [
+      '太和殿前廊、隔扇与彩画：全景故宫 ↗',
+      'https://pano.dpm.org.cn/#/panorama?regionId=20&secondAreaId=1&vpId=1873&sphPicId=1943181377464483840',
+    ],
+    [
+      '太和殿丹陛石与三台踏道：全景故宫 ↗',
+      'https://pano.dpm.org.cn/#/panorama?regionId=20&secondAreaId=6&vpId=1864&sphPicId=1943180103385923584',
+    ],
+    [
+      '太和殿檐柱、斗栱与金柱高度：故宫官方研究 ↗',
+      'https://www.dpm.org.cn/Uploads/File/pdf/7b/52/3c/7b523cadb685ad8c8602288ef7fc2bab.pdf',
+    ],
+    ['太和殿上下檐走兽：故宫研究 ↗', 'https://www.dpm.org.cn/journal/247037.html'],
+    [
+      '中和殿屋顶、门窗与四向石阶：故宫博物院 ↗',
+      'https://www.dpm.org.cn/explore/building/236464.html',
+    ],
+    [
+      '中和殿南立面：全景故宫 ↗',
+      'https://pano.dpm.org.cn/#/panorama?regionId=20&secondAreaId=3&vpId=1679&sphPicId=1943155262444322816',
+    ],
+    ['保和殿重檐歇山顶：故宫博物院 ↗', 'https://www.dpm.org.cn/explore/building/236434.html'],
+    [
+      '保和殿南立面与柱距：全景故宫 ↗',
+      'https://pano.dpm.org.cn/#/panorama?regionId=20&secondAreaId=2&vpId=1779&sphPicId=1943168763019706368',
+    ],
+    [
+      '保和殿北立面与大石雕：全景故宫 ↗',
+      'https://pano.dpm.org.cn/#/panorama?regionId=20&secondAreaId=2&vpId=2013443956308545536&sphPicId=2013464855237726208',
+    ],
+    ['乾清门单檐歇山顶：故宫博物院 ↗', 'https://www.dpm.org.cn/explore/building/236473.html'],
+    [
+      '乾清门南立面与影壁：全景故宫 ↗',
+      'https://pano.dpm.org.cn/#/panorama?regionId=61&secondAreaId=99&vpId=2013445002179219456&sphPicId=2013466968420356096',
+    ],
+    [
+      '乾清门北侧连庑与甬道：全景故宫 ↗',
+      'https://pano.dpm.org.cn/#/panorama?regionId=61&secondAreaId=98&vpId=3708&sphPicId=1943613281418395648',
+    ],
+    [
+      '乾清门北侧踏道：全景故宫 ↗',
+      'https://pano.dpm.org.cn/#/panorama?regionId=61&secondAreaId=98&vpId=3225&sphPicId=1943611671657103360',
+    ],
+    [
+      '乾清门北檐柱列与门扇：全景故宫 ↗',
+      'https://pano.dpm.org.cn/#/panorama?regionId=61&secondAreaId=98&vpId=3224&sphPicId=1943639462469484544',
+    ],
+    [
+      '乾清门北面门扇和彩画近景：全景故宫 ↗',
+      'https://pano.dpm.org.cn/#/panorama?regionId=61&secondAreaId=98&vpId=3707&sphPicId=1943613013503033344',
+    ],
+    [
+      '乾清宫、东西庑和日精门、月华门：故宫博物院 ↗',
+      'https://www.dpm.org.cn/explore/building/236472.html',
+    ],
+    [
+      '乾清宫南立面、月台与中轴甬道：全景故宫 ↗',
+      'https://pano.dpm.org.cn/#/panorama?regionId=61&secondAreaId=98&vpId=3224&sphPicId=1943639204955996160',
+    ],
+    [
+      '乾清宫月台东西侧石阶：全景故宫 ↗',
+      'https://pano.dpm.org.cn/#/panorama?regionId=61&secondAreaId=98&vpId=3710&sphPicId=1943613781622702080',
+    ],
+    [
+      '乾清宫西穿堂：全景故宫 ↗',
+      'https://pano.dpm.org.cn/#/panorama?regionId=61&secondAreaId=98&vpId=2010906593892077575&sphPicId=1943625268919582720',
+    ],
+    ['交泰殿四角攒尖顶：故宫博物院 ↗', 'https://www.dpm.org.cn/explore/building/236467.html'],
+    ['坤宁宫东次间入口：故宫博物院 ↗', 'https://www.dpm.org.cn/explore/building/236487.html'],
+    ['钦安殿、月台与天一门：故宫博物院 ↗', 'https://www.dpm.org.cn/explore/building/236494.html'],
+    [
+      '钦安殿大木结构测绘：故宫博物院院刊 ↗',
+      'https://www.dpm.org.cn/Uploads/File/2018/06/04/u5b1521c1583e4.pdf',
+    ],
+    [
+      '御花园现状平面图：故宫学刊 ↗',
+      'https://img.dpm.org.cn/Uploads/File/2024/07/22/u669dd30a7f61c.pdf#page=4',
+    ],
+    ['神武门城楼与三券门：故宫博物院 ↗', 'https://www.dpm.org.cn/explore/building/236456.html'],
+    ['顺贞门与御花园北口：故宫博物院 ↗', 'https://www.dpm.org.cn/explore/building/236543.html'],
+    [
+      '端门实景照片：そらみみ · CC BY-SA 4.0 ↗',
+      'https://commons.wikimedia.org/wiki/File:Duanmen_Gate_of_the_Forbidden_City.jpg',
+    ],
+    [
+      '午门内：全景故宫 ↗',
+      'https://pano.dpm.org.cn/#/panorama?regionId=47&secondAreaId=42&vpId=2794&sphPicId=1943121449823551488',
+    ],
+    [
+      '太和殿广场：全景故宫 ↗',
+      'https://pano.dpm.org.cn/#/panorama?regionId=20&secondAreaId=4&vpId=2038&sphPicId=1943138133468823552',
+    ],
+  ],
 };
 const sourceNotes = {
   huangshan: '山体由公开高程数据生成；松树、奇石与云海为艺术化表达，不具有测绘或导航精度。',
@@ -225,6 +358,8 @@ const sourceNotes = {
   zhouzhuang: zhouzhuangContent.modelNote,
   changbai: changbaiContent.modelNote,
   xingping: xingpingContent.modelNote,
+  'palace-museum':
+    '故宫宫城布局与主要中轴建筑。整体按东西 753 米、南北 961 米定标。建筑位置参考官方开放区域图，形制参考馆方单体资料。太和殿、钦安殿等采用有出处的测绘尺寸，缺少实测的构件及彩画、斗栱等细节按参考图近似。端门为形态示意。',
 };
 
 export const PLACES = {
@@ -290,5 +425,15 @@ export const PLACES = {
     load: () => import('../zhuozheng-garden/index.js'),
     sources: sources['zhuozheng-garden'],
     note: sourceNotes['zhuozheng-garden'],
+  },
+  'palace-museum': {
+    view: () =>
+      Promise.all([
+        import('../palace-museum/view.html?raw'),
+        import('../palace-museum/palace.css'),
+      ]),
+    load: () => import('../palace-museum/index.js'),
+    sources: sources['palace-museum'],
+    note: sourceNotes['palace-museum'],
   },
 };

@@ -10,6 +10,7 @@ class Element {
   constructor(tag = 'div') {
     this.tagName = tag;
     this.children = [];
+    this.ownerDocument = null;
     this.dataset = {};
     this.attributes = new Map();
     this.listeners = new Map();
@@ -23,8 +24,11 @@ class Element {
       contains: (name) => classes.has(name),
     };
   }
+  get childNodes() { return this.children; }
   append(...children) { this.children.push(...children); }
   replaceChildren(...children) { this.children = children; }
+  replaceWith(...children) { this.children = children; }
+  remove() {}
   setAttribute(name, value) { this.attributes.set(name, value); }
   removeAttribute(name) { this.attributes.delete(name); }
   getAttribute(name) { return this.attributes.get(name); }
@@ -47,11 +51,19 @@ function setup(t) {
   worldPanels[1].inert = true;
   const document = new Element();
   document.querySelector = (selector) => {
-    if (!elements.has(selector)) elements.set(selector, new Element());
+    if (!elements.has(selector)) {
+      const element = new Element();
+      element.ownerDocument = document;
+      elements.set(selector, element);
+    }
     return elements.get(selector);
   };
   document.querySelectorAll = () => worldPanels;
-  document.createElement = (tag) => new Element(tag);
+  document.createElement = (tag) => {
+    const element = new Element(tag);
+    element.ownerDocument = document;
+    return element;
+  };
   globalThis.document = document;
   const callbacks = [];
   const session = {
@@ -73,6 +85,64 @@ function setup(t) {
 }
 
 const settle = () => new Promise((resolve) => setImmediate(resolve));
+
+test('collapsing shared Explore preserves the selected hotspot and scroll position', async (t) => {
+  const { get, entryButton } = setup(t);
+  entryButton.dataset.sceneId = 'santanyinyue';
+  await entryButton.emit('click');
+  const [toggle, body] = get('#scenic-explore').children;
+  const hotspot = get('#scenic-hotspots').children[1];
+  await hotspot.emit('click');
+  assert.equal(toggle.getAttribute('aria-controls'), body.id);
+  assert.equal(toggle.getAttribute('aria-expanded'), 'true');
+  body.scrollTop = 80;
+  await toggle.emit('click');
+  assert.equal(body.hidden, true);
+  assert.equal(toggle.getAttribute('aria-expanded'), 'false');
+  body.scrollTop = 0;
+  await toggle.emit('click');
+  assert.equal(body.hidden, false);
+  assert.equal(body.scrollTop, 80);
+  assert.equal(hotspot.getAttribute('aria-pressed'), 'true');
+});
+
+test('scenic hotspot rows expose the shared aligned navigation structure', async (t) => {
+  const { get, entryButton } = setup(t);
+  entryButton.dataset.sceneId = 'santanyinyue';
+  await entryButton.emit('click');
+  const navigation = get('#scenic-hotspots');
+  const [first] = navigation.children;
+  assert.ok(navigation.classList.contains('exhibit-hotspots'));
+  assert.equal(first.className, 'exhibit-nav-item');
+  assert.equal(first.children[0].className, 'exhibit-nav-number');
+  assert.equal(first.children[2].className, 'exhibit-nav-arrow');
+  assert.equal(first.children[0].textContent, '01');
+  assert.equal(first.children[1].textContent, '三塔鼎立');
+  assert.equal(first.children[2].textContent, '↗');
+});
+
+test('Escape leaves immersive mode before leaving a West Lake close-up', async (t) => {
+  const { get, document, ui, entryButton } = setup(t);
+  entryButton.dataset.sceneId = 'santanyinyue';
+  await entryButton.emit('click');
+  const button = get('#scenic-immersive');
+  await get('#scenic-hotspots').children[1].emit('click');
+  const selected = get('#scenic-hotspots').children[1];
+  await button.emit('click');
+  assert.equal(button.getAttribute('aria-pressed'), 'true');
+  assert.equal(get('#scenic-content').inert, true);
+
+  await document.emit('keydown', { key: 'Escape', preventDefault() {} });
+  assert.equal(ui.isOpen, true);
+  assert.equal(button.getAttribute('aria-pressed'), 'false');
+  assert.equal(button.focused, true);
+  assert.equal(get('#scenic-content').inert, false);
+  assert.equal(selected.getAttribute('aria-pressed'), 'true');
+
+  await document.emit('keydown', { key: 'Escape', preventDefault() {} });
+  await settle();
+  assert.equal(ui.isOpen, false);
+});
 
 test('hotspot selection changes its photo and reset restores the overview photo', async (t) => {
   const { get, entryButton } = setup(t);

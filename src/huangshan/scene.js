@@ -404,12 +404,14 @@ export async function createHuangshanScene(container, onMotionChange, onLighting
     noonSun: new THREE.Color('#fff1dc'), lowSun: new THREE.Color('#ffc17b'),
     nightCloud: new THREE.Color('#7390a2'), dayCloud: new THREE.Color('#ffffff'),
   };
+  const sunsetClouds = { day: new THREE.Color('#ffe7d0'), night: new THREE.Color('#745b9a') };
   let cleanMode = false;
   let immersiveMode = false;
   let savedView = null;
 
   function updateLighting() {
     const palette = getSceneTheme();
+    const lightColors = palette.sunset ?? colors;
     colors.daySky.set(palette.daySky);
     colors.nightSky.set(palette.nightSky);
     colors.duskSky.set(palette.duskSky);
@@ -440,18 +442,19 @@ export async function createHuangshanScene(container, onMotionChange, onLighting
     const [moonX, moonY, moonZ] = skyDirection(moon);
     sunlight.position.set(sunX * 35, sunY * 35, sunZ * 35);
     sunlight.intensity = 3.5 * clamp(sunPosition.altitude / 16, 0, 1);
-    sunlight.color.copy(colors.noonSun).lerp(colors.lowSun, twilight * 0.8);
+    sunlight.color.copy(lightColors.noonSun).lerp(lightColors.lowSun, twilight * 0.8);
     sunlight.castShadow = true;
     moonLight.position.set(moonX * 35, moonY * 35, moonZ * 35);
-    moonLight.color.set('#a9c5e5');
+    moonLight.color.set(palette.sunset?.moon ?? '#a9c5e5');
     moonLight.intensity = 1.6 * moonlight;
     moonLight.castShadow = true;
     const exhibitLight = getExhibitionLight(daylight);
+    const colorMix = palette.sunset ? daylight : exhibitLight.ambientMix;
     sunlight.visible = true;
     moonLight.visible = true;
-    ambient.color.copy(colors.nightAmbient).lerp(colors.dayAmbient, exhibitLight.ambientMix);
-    ambient.groundColor.copy(colors.nightGround).lerp(colors.dayGround, exhibitLight.ambientMix);
-    ambient.intensity = exhibitLight.ambientIntensity;
+    ambient.color.copy(lightColors.nightAmbient).lerp(lightColors.dayAmbient, colorMix);
+    ambient.groundColor.copy(lightColors.nightGround).lerp(lightColors.dayGround, colorMix);
+    ambient.intensity = exhibitLight.ambientIntensity * (palette.sunset ? 0.72 + 0.28 * daylight : 1);
     scene.background.copy(colors.nightSky).lerp(colors.daySky, daylight).lerp(colors.duskSky, twilight * 0.35);
     scene.fog = atmosphereFog;
     scene.fog.color.copy(colors.nightFog).lerp(colors.dayFog, exhibitLight.fogMix).lerp(colors.duskSky, twilight * 0.2);
@@ -462,7 +465,8 @@ export async function createHuangshanScene(container, onMotionChange, onLighting
     clouds.forEach((cloud) => {
       cloud.visible = true;
       cloud.material.opacity = cloud.userData.baseOpacity * (0.45 + 0.55 * daylight);
-      cloud.material.color.copy(colors.nightCloud).lerp(colors.dayCloud, daylight);
+      cloud.material.color.copy(palette.sunset ? sunsetClouds.night : colors.nightCloud)
+        .lerp(palette.sunset ? sunsetClouds.day : colors.dayCloud, daylight);
     });
     onLightingChange({ time, period });
   }

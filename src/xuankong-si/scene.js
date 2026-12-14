@@ -102,7 +102,7 @@ export function createScene(initialContext = {}) {
     const height = container.clientHeight;
     camera.aspect = width / height;
     camera.fov = width < 650 ? 52 : 40;
-    camera.setViewOffset(width, height, 0, height * (immersive ? 0 : width < 650 ? 0.1 : 0.015), width, height);
+    camera.setViewOffset(width, height, 0, height * (width < 650 ? 0.1 : 0.015), width, height);
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
     labels.setSize(width, height);
@@ -152,7 +152,6 @@ export function createScene(initialContext = {}) {
   function setImmersive(value) {
     immersive = value;
     exhibitUI?.setImmersive(value);
-    resize();
   }
 
   function cancelTween() {

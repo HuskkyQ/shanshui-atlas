@@ -1,0 +1,74 @@
+<div id="palace-app">
+  <div id="palace-canvas" class="palace-canvas-wrap" aria-label="可旋转的故宫宫城底座模型"></div>
+  <header class="palace-header">
+    <a class="palace-brand" href="./" aria-label="返回山水志首页"
+      ><span class="palace-mark" aria-hidden="true">宫</span><span>山水志</span
+      ><small>故宫 · 返回首页</small></a
+    >
+    <div class="exhibit-controls">
+      <button id="palace-immersive" class="exhibit-immersive-button" type="button">沉浸式体验</button>
+    </div>
+  </header>
+  <main class="palace-main">
+    <section class="palace-intro" aria-labelledby="palace-title">
+      <p class="palace-eyebrow exhibit-eyebrow">
+        <span class="exhibit-eyebrow-line"></span><span>BEIJING, CHINA</span
+        ><span class="exhibit-eyebrow-dot">◆</span
+        ><span class="exhibit-coordinates">39°55′N · 116°23′E</span>
+      </p>
+      <h1 id="palace-title" class="exhibit-title" tabindex="-1">故宫</h1>
+      <p class="palace-english exhibit-english">PALACE MUSEUM · FORBIDDEN CITY</p>
+      <p class="palace-description exhibit-copy">一条中轴，<br />展开明清宫城的秩序。</p>
+      <span class="palace-caption exhibit-caption">宫城全域布局 · 中轴建筑与层檐柱廊</span>
+    </section>
+    <aside class="palace-explorer" aria-label="故宫宫城探索">
+      <nav id="palace-hotspots" aria-label="选择观察点"></nav>
+    </aside>
+    <div class="palace-detail-frame exhibit-detail">
+      <button id="palace-reset" type="button">返回总览</button>
+      <article id="palace-detail" class="palace-detail" aria-live="polite" hidden>
+        <button
+          id="palace-detail-toggle"
+          class="palace-detail-toggle"
+          type="button"
+          aria-expanded="true"
+          aria-controls="palace-detail-body"
+          aria-label="收起建筑资料"
+        >
+          <span class="palace-detail-toggle-icon" aria-hidden="true">−</span>
+          <span class="palace-detail-toggle-text">收起</span>
+        </button>
+        <div class="palace-detail-heading">
+          <p class="palace-detail-kicker">PALACE MUSEUM · ARCHITECTURE</p>
+          <h2 id="palace-detail-name">故宫 · 紫禁城全图</h2>
+        </div>
+        <div id="palace-detail-body">
+          <p id="palace-detail-description"></p>
+          <button id="palace-kunning-walk" class="palace-walk-entry" type="button" hidden>
+            进入坤宁宫步行观察
+          </button>
+          <div id="palace-detail-photo" hidden></div>
+        </div>
+      </article>
+    </div>
+  </main>
+  <div id="palace-loading" class="palace-loading" role="status">正在铺开紫禁城…</div>
+  <div id="palace-error" class="palace-error" hidden>
+    <p>故宫模型暂时无法打开，请重试。</p>
+    <button id="palace-retry" type="button">重新打开</button><a href="./">返回首页</a>
+  </div>
+  <button id="palace-exit-immersive" class="exhibit-immersive-button exhibit-immersive-exit" type="button" hidden>
+    退出沉浸
+  </button>
+  <div id="palace-walk-hud" class="palace-walk-hud" hidden>
+    <span class="palace-walk-keys">WASD 或方向键移动 · Esc 返回</span>
+    <span class="palace-walk-touch">拖动画面转向 · 按住方向键移动</span>
+    <button id="palace-walk-exit" class="palace-walk-exit" type="button">退出步行</button>
+  </div>
+  <div class="palace-walk-directions" role="group" aria-label="步行方向">
+    <button type="button" data-walk-direction="arrowup" aria-label="向前走">↑</button>
+    <button type="button" data-walk-direction="arrowleft" aria-label="向左走">←</button>
+    <button type="button" data-walk-direction="arrowdown" aria-label="向后走">↓</button>
+    <button type="button" data-walk-direction="arrowright" aria-label="向右走">→</button>
+  </div>
+</div>

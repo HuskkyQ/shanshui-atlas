@@ -1,9 +1,15 @@
 const STORAGE_KEY = 'atlas-theme';
-const NAMES = { celadon: '湖青晨雾', inkstone: '砚墨朱砂' };
+const NAMES = {
+  celadon: '湖青晨雾',
+  inkstone: '砚墨朱砂',
+  'vice-sunset': '迈阿密日落',
+};
+const THEME_ORDER = ['celadon', 'inkstone', 'vice-sunset'];
 const root = document.documentElement;
 
 function alternate(theme) {
-  return theme === 'inkstone' ? 'celadon' : 'inkstone';
+  const index = THEME_ORDER.indexOf(theme);
+  return THEME_ORDER[(index + 1) % THEME_ORDER.length];
 }
 
 function syncToggle(button) {
@@ -16,6 +22,7 @@ function syncToggle(button) {
 }
 
 function applyTheme(theme) {
+  if (!THEME_ORDER.includes(theme)) theme = 'celadon';
   if (root.dataset.atlasTheme === theme) return;
   root.dataset.atlasTheme = theme;
   const meta = document.querySelector('meta[name="theme-color"]');
@@ -50,7 +57,7 @@ function applyStoredTheme() {
   } catch {
     return;
   }
-  applyTheme(theme === 'inkstone' ? 'inkstone' : 'celadon');
+  applyTheme(THEME_ORDER.includes(theme) ? theme : 'celadon');
 }
 
 window.addEventListener('pageshow', (event) => {

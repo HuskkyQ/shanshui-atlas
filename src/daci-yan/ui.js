@@ -67,7 +67,7 @@ export function createDaciUI({ document: doc, window: win, createScene, content 
       get('#daci-detail').inert = true;
     } else showDetail(selectedId);
     scene?.setImmersive(value);
-    (value ? exitImmersive : enterImmersive).focus();
+    (value ? exitImmersive : enterImmersive).focus({ preventScroll: true });
   }
 
   function stopScene() {

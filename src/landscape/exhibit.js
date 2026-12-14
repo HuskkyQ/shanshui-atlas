@@ -5,6 +5,8 @@ import { getScenicScene } from '../west-lake/scenic-scenes.js';
 import { createSceneSession } from '../west-lake/scene-session.js';
 import { createScenicUI } from '../west-lake/scenic-ui.js';
 import { createPOIPhoto } from '../shared/poi-photo.js';
+import { mountExplorePanel } from '../shared/explore-panel.js';
+import { createExhibitFooter } from '../shared/auto-roam.js';
 import westLakeRoutes from '../data/west-lake-routes.json' with { type: 'json' };
 import { loadWestLakeHikes } from '../west-lake/hikes-data.js';
 
@@ -27,7 +29,7 @@ document.querySelectorAll('[data-place]').forEach((link) => {
 if (isWestLake) {
   document.querySelector('#app').classList.add('is-west-lake');
   document.querySelector('#canvas-wrap').setAttribute('aria-label', '可旋转的杭州西湖与群山三维场景，点击标记探索上山口、群山与湖山名胜');
-  document.querySelector('.eyebrow').innerHTML = '<span class="eyebrow-line"></span> HANGZHOU, CHINA <span class="eyebrow-dot">◆</span> 30°N 120°E';
+  document.querySelector('.eyebrow').innerHTML = '<span class="exhibit-eyebrow-line"></span><span>HANGZHOU, CHINA</span><span class="exhibit-eyebrow-dot">◆</span><span class="exhibit-coordinates">30°N 120°E</span>';
   document.querySelector('#title').innerHTML = '西<span>湖</span>';
   document.querySelector('.english-title').textContent = 'WEST LAKE · HANGZHOU';
   document.querySelector('.intro-copy').innerHTML = '三面云山，一湖碧水，<br />在湖岸与山脊之间游望。';
@@ -74,9 +76,19 @@ if (isWestLake) {
   document.querySelector('.view-main').insertAdjacentHTML('afterend', groupsMarkup);
 }
 
+mountExplorePanel(document.querySelector('.view-nav'), {
+  collapsed: window.matchMedia('(max-width: 650px)').matches,
+});
+document.querySelectorAll('.view-button').forEach((button) => button.classList.add('exhibit-nav-item'));
 const motionButton = document.querySelector('#motion-toggle');
 const stateLabel = motionButton.querySelector('.toggle-state');
 const lightStatus = document.querySelector('#light-status');
+const landscape = document.querySelector('#app');
+const legacyFooter = document.querySelector('.site-footer');
+const exhibitFooter = createExhibitFooter(landscape, { motion: motionButton, clock: lightStatus });
+legacyFooter.remove();
+exhibitFooter.footer.classList.add('site-footer');
+createExhibitFooter(document.querySelector('#scenic-ui')).footer.classList.add('scenic-footer');
 const cleanButton = document.querySelector('#clean-toggle');
 const cleanLabel = cleanButton.querySelector('.clean-label');
 const immersiveButton = document.querySelector('#immersive-toggle');
@@ -133,6 +145,7 @@ function updateMotion(isOn) {
 
 function updateLightingStatus({ time, period }) {
   lightStatus.textContent = `北京时间 ${time} · ${period}`;
+  landscape.classList.toggle('is-night', period === '夜色' || period === '月光');
 }
 
 function updateCleanMode(isClean) {
@@ -211,7 +224,7 @@ try {
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !event.defaultPrevented && immersiveMode && !scenicUI?.isOpen) {
       setImmersiveMode(false);
-      immersiveButton.focus();
+      immersiveButton.focus({ preventScroll: true });
     }
   });
   hotspots.forEach((hotspot) => {

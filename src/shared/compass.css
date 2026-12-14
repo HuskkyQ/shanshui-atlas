@@ -1,7 +1,8 @@
 .scene-compass {
   position: absolute;
-  top: max(104px, calc(env(safe-area-inset-top) + 88px));
-  right: max(24px, env(safe-area-inset-right));
+  top: auto;
+  right: max(2.7%, calc(env(safe-area-inset-right) + 16px));
+  bottom: 108px;
   z-index: 4;
   width: 78px;
   pointer-events: none;
@@ -17,12 +18,9 @@
 .scene-compass-pivot { fill: var(--atlas-ink, #233e34); }
 .scene-compass text { fill: var(--atlas-ink, #233e34); font: 700 9px 'PingFang SC', sans-serif; text-anchor: middle; }
 .scene-compass .scene-compass-n { fill: var(--atlas-gold, #79592d); }
-.scene-compass-reference { display: block; padding-top: 4px; color: var(--atlas-ink, #233e34); font: 10px/1.2 'PingFang SC', sans-serif; text-align: center; text-shadow: 0 1px 3px rgba(250,247,238,.9); }
-.scene-compass--landscape { top: auto; bottom: 108px; right: 2.7%; }
+.scene-compass-reference { position: absolute; top: 100%; left: 0; width: 100%; padding-top: 4px; color: var(--atlas-ink, #233e34); font: 10px/1.2 'PingFang SC', sans-serif; text-align: center; text-shadow: 0 1px 3px rgba(250,247,238,.9); }
 #app.is-scenic .scene-compass--landscape { visibility: hidden; }
-#app.is-scenic .scene-compass--default { top: max(84px, calc(env(safe-area-inset-top) + 72px)); }
-@media (max-width: 700px) {
-  .scene-compass { width: 62px; top: max(88px, calc(env(safe-area-inset-top) + 76px)); right: max(16px, env(safe-area-inset-right)); }
-  .scene-compass--landscape { top: auto; bottom: 205px; }
+@media (max-width: 650px) {
+  .scene-compass { width: 62px; top: auto; right: max(16px, env(safe-area-inset-right)); bottom: 82px; }
   .scene-compass-reference { font-size: 9px; }
 }

@@ -6,7 +6,7 @@ import { renderHomeCollections } from '../src/places/home-cards.js';
 
 test('every home card has one scene loader and external source information', () => {
   const cards = catalog.flatMap(group => group.cards);
-  assert.equal(cards.length, 8);
+  assert.equal(cards.length, 9);
   assert.equal(new Set(cards.map(card => card.place)).size, cards.length);
   for (const card of cards) {
     const place = PLACES[card.place];
@@ -26,5 +26,5 @@ test('generated initial HTML contains cards, accessible labels and source button
     assert.ok(html.includes(`id="${card.id}-title"`));
     assert.ok(html.includes(`width="${card.width}" height="${card.height}"`));
   }
-  assert.equal((html.match(/class="landscape-card /g) || []).length, 8);
+  assert.equal((html.match(/class="landscape-card /g) || []).length, 9);
 });

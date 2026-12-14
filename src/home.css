@@ -142,3 +142,27 @@ html[data-atlas-theme='inkstone'] .homepage {
   background: radial-gradient(ellipse at 54% 0, #3a3a3d, transparent 62%), var(--home-paper);
 }
 html[data-atlas-theme='inkstone'] .landscape-image::after { background: linear-gradient(180deg, rgba(28, 28, 31, .58), transparent 32%); }
+
+html[data-atlas-theme='vice-sunset'] .homepage {
+  background:
+    radial-gradient(ellipse 85% 36rem at 18% 0, #ffc091, transparent 72%),
+    radial-gradient(ellipse 75% 42rem at 93% 4%, #f0a8ca, transparent 74%),
+    var(--home-paper);
+}
+html[data-atlas-theme='vice-sunset'] .home-intro h1 em {
+  background: linear-gradient(110deg, #963b22, #a81f5e 51%, #633787);
+  background-clip: text;
+  color: transparent;
+}
+html[data-atlas-theme='vice-sunset'] .landscape-image img {
+  filter: saturate(1.22) contrast(1.07);
+}
+html[data-atlas-theme='vice-sunset'] .landscape-image::after {
+  background:
+    linear-gradient(180deg, rgba(40, 17, 56, 0.65), transparent 36%),
+    linear-gradient(124deg, rgba(255, 150, 66, 0.24), rgba(241, 74, 147, 0.16) 48%, rgba(91, 55, 144, 0.3));
+}
+html[data-atlas-theme='vice-sunset'] .landscape-card:hover .landscape-action > span {
+  color: var(--home-card);
+  background: var(--atlas-accent-soft);
+}

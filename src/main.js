@@ -3,11 +3,35 @@ import './shared/auto-roam.css';
 import './shared/exhibit-layout.css';
 import { PLACES } from './places/registry.js';
 import { mountThemeToggle } from './shared/atlas-theme.js';
+import { prepareExhibitHeader } from './shared/exhibit-brand.js';
 
 const params = new URLSearchParams(window.location.search);
 const place = params.get('place');
 const model = params.get('model');
 const finishStartup = () => document.documentElement.removeAttribute('data-scene-startup');
+// Let the current stage paint before starting work on the next one.
+function afterPaint() {
+  if (document.hidden) return;
+  return new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
+}
+
+function revealExhibitContent(root) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (const [selector, delay] of [
+    [':scope > main > section:first-child', 150],
+    [':scope > main > aside, .scene-compass, .exhibit-footer, .scene-roam-footer', 300],
+  ]) {
+    root.querySelectorAll(selector).forEach((panel) => {
+      panel.animate([{ opacity: 0, visibility: 'hidden', offset: 0 }], {
+        duration: 480,
+        delay,
+        fill: 'backwards',
+        easing: 'ease-out',
+      });
+    });
+  }
+}
+
 const entry =
   model === 'house'
     ? {
@@ -25,22 +49,29 @@ const entry =
 // A built scene can import shared exports from this entry chunk. Start it
 // asynchronously so the entry finishes evaluating before that scene loads.
 async function openScene(entry) {
+  const homepage = document.querySelector('.homepage');
+  let sceneRoot;
   try {
     const [{ default: markup }] = await entry.view();
     const template = document.createElement('template');
     template.innerHTML = markup;
-    mountThemeToggle(
-      template.content.querySelector('.header-controls, .house-header-actions') ??
-        template.content.querySelector('header'),
-    );
+    sceneRoot = template.content.firstElementChild;
+    sceneRoot.dataset.sceneMount = 'loading';
+    mountThemeToggle(prepareExhibitHeader(sceneRoot));
     const scenicActions = template.content.querySelector('.scenic-header-actions');
     if (scenicActions) mountThemeToggle(scenicActions);
-    document.querySelector('.homepage').replaceWith(template.content);
-    finishStartup();
+    homepage.replaceWith(template.content);
+    document.documentElement.dataset.sceneStartup = 'model';
     if (model === 'house') document.title = '一间山居 · 房屋模型 · 山水志';
+    await afterPaint();
     await entry.load();
-  } catch (error) {
     finishStartup();
+    await afterPaint();
+    sceneRoot.dataset.sceneMount = 'ready';
+    if (sceneRoot.querySelector('canvas')) revealExhibitContent(sceneRoot);
+  } catch (error) {
+    sceneRoot?.remove();
+    homepage.remove();
     console.error('Failed to open place', error);
     const notice = document.createElement('div');
     notice.className = 'webgl-recovery-notice';
@@ -55,6 +86,8 @@ async function openScene(entry) {
     back.textContent = '返回首页';
     notice.append(retry, back);
     document.body.append(notice);
+  } finally {
+    finishStartup();
   }
 }
 
@@ -72,8 +105,10 @@ if (entry) {
         `${button.dataset.name} · 数据来源`;
       document.querySelector('#home-sources-note').textContent =
         PLACES[button.dataset.sourcePlace].note;
-      sourceCopyright.textContent = ['changbai', 'xingping'].includes(button.dataset.sourcePlace)
-        ? `${copernicusCopyright} 地图数据 © OpenStreetMap贡献者（ODbL）；参考照片版权与许可见原始页面，未作为模型纹理。`
+      sourceCopyright.textContent = button.dataset.sourcePlace === 'palace-museum'
+        ? '布局图与全景由故宫博物院提供，版权信息见来源页面。'
+        : ['changbai', 'xingping'].includes(button.dataset.sourcePlace)
+          ? `${copernicusCopyright} 地图数据 © OpenStreetMap贡献者（ODbL）；参考照片版权与许可见原始页面，未作为模型纹理。`
         : ['huangshan', 'west-lake'].includes(button.dataset.sourcePlace)
           ? copernicusCopyright
           : ['xuankong-si', 'daci-yan'].includes(button.dataset.sourcePlace)

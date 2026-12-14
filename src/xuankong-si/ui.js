@@ -67,7 +67,7 @@ export function createXuankongUI({ document: doc, window: win, createScene, cont
       get('#xuankong-detail').inert = true;
     } else showDetail(selectedId);
     scene?.setImmersive(value);
-    (value ? exitImmersive : enterImmersive).focus();
+    (value ? exitImmersive : enterImmersive).focus({ preventScroll: true });
   }
 
   function stopScene() {

@@ -67,7 +67,7 @@ export function createChengqiUI({ document: doc, window: win, createScene, conte
       get('#chengqi-detail').inert = true;
     } else showDetail(selectedId);
     scene?.setImmersive(value);
-    (value ? exitImmersive : enterImmersive).focus();
+    (value ? exitImmersive : enterImmersive).focus({ preventScroll: true });
   }
 
   function stopScene() {

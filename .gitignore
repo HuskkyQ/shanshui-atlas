@@ -13,6 +13,7 @@ HANDOFF.MD
 
 # Internal plans, acceptance logs, and ops notes (keep locally).
 docs/superpowers/
+/docs/palace-museum-development-workflow.md
 docs/server-deployment.md
 docs/*acceptance*.md
 docs/code-review-fixes-*.md
@@ -26,6 +27,7 @@ docs/*-followup-*.md
 docs/xingping-references/
 docs/zhouzhuang-references/
 docs/changbai-references/
+docs/palace-museum-references/
 
 # Research board / candidate pages (internal).
 docs/jiangnan-water-town-candidates-*.md

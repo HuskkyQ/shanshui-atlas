@@ -171,5 +171,29 @@
         "sizes": "(max-width: 650px) 86vw, 1100px"
       }
     ]
+  },
+  {
+    "id": "palace-collection-title",
+    "title": "循中轴，入宫城",
+    "english": "IMPERIAL ARCHITECTURE",
+    "cards": [
+      {
+        "place": "palace-museum",
+        "id": "palace-museum-card",
+        "name": "故宫",
+        "english": "PALACE MUSEUM · FORBIDDEN CITY",
+        "location": "北京 · 故宫",
+        "region": "BEIJING, CHINA",
+        "image": "/src/assets/palace-museum-preview.jpg",
+        "width": 1000,
+        "height": 500,
+        "alt": "紫禁城全域模型，展示主要中轴殿宇、午门两翼及东西院落群",
+        "description": "沿中轴看宫门与三大殿，俯瞰东西两翼的宫苑和院落。",
+        "action": "进入建模",
+        "coordinates": "39°55′N · 116°23′E",
+        "symbol": "宫",
+        "sourceName": "故宫"
+      }
+    ]
   }
 ]

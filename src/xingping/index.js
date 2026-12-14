@@ -30,7 +30,6 @@ export function createXingpingUI({ document, window, createScene, loadScene = ()
   function dispose() { if (disposed) return; disposed = true; stopScene(); listeners.splice(0).forEach(remove => remove()); }
   viewButtons.forEach(({ button, run }) => listen(button, 'click', () => { run(); select(button); }));
   poiButtons.forEach(({ button, poi }) => listen(button, 'click', () => { scene?.focusPOI?.(poi.id); select(button, poi.description); }));
-  listen(get('#xingping-sights-toggle'), 'click', () => { const open = get('#xingping-view-nav').classList.toggle('is-open'); get('#xingping-sights-toggle').setAttribute('aria-expanded', String(open)); });
   listen(get('#xingping-retry'), 'click', () => start());
   listen(window, 'pagehide', event => { stopScene(); if (!event.persisted) dispose(); });
   listen(window, 'pageshow', event => { if (event.persisted) start(); });

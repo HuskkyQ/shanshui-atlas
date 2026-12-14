@@ -52,6 +52,25 @@ button { font: inherit; }
 .canvas-wrap { position: absolute; inset: 0; z-index: 0; }
 .canvas-wrap canvas { display: block; width: 100%; height: 100%; cursor: grab; }
 .canvas-wrap canvas:active { cursor: grabbing; }
+
+html[data-atlas-theme='vice-sunset'] #app.is-night:not(.is-clean, .is-immersive) {
+  --atlas-paper: #251630;
+  --atlas-scene-paper: #39224f;
+  --atlas-card: #34203e;
+  --atlas-ink: #fff0f2;
+  --atlas-muted: #e2bfd7;
+  --atlas-gold: #ff9dc9;
+  --atlas-line: #9b5987;
+  --atlas-panel: rgba(49, 26, 57, 0.96);
+  --atlas-accent-soft: #65e2d2;
+  --ivory: var(--atlas-ink);
+  --muted: var(--atlas-muted);
+  --line: var(--atlas-line);
+  --gold: var(--atlas-gold);
+  --atlas-exhibit-wash:
+    linear-gradient(90deg, rgba(39, 16, 51, 0.88), rgba(39, 16, 51, 0.3) 25%, transparent 49%),
+    linear-gradient(180deg, rgba(36, 16, 48, 0.85), transparent 25%, transparent 80%, rgba(29, 19, 43, 0.65));
+}
 .trailhead-overlay { position: absolute; inset: 0; pointer-events: none; }
 .trailhead-hotspot { position: relative; display: grid; place-items: center; width: var(--landmark-hit-size, 30px); height: var(--landmark-hit-size, 30px); padding: 0; border: 0; background: transparent; cursor: pointer; pointer-events: auto; }
 .trailhead-hotspot:focus-visible { outline: none; }
@@ -76,35 +95,6 @@ button { font: inherit; }
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.9'/%3E%3C/svg%3E");
 }
 
-.site-header,
-.site-footer,
-main { position: relative; z-index: 3; pointer-events: none; }
-
-.site-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 98px;
-  margin: 0 6.3%;
-  border-bottom: 1px solid var(--line);
-}
-
-.brand { display: flex; align-items: center; gap: 15px; color: var(--ivory); text-decoration: none; white-space: nowrap; pointer-events: auto; }
-.brand:hover .brand-mark { color: var(--gold); border-color: var(--gold); }
-.brand:focus-visible { outline: 1px solid var(--gold); outline-offset: 6px; }
-.brand-mark {
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(237, 228, 203, 0.6);
-  color: #e8ddc5;
-  font: 500 23px/1 'Noto Serif SC', 'Songti SC', serif;
-}
-.brand-name { font: 600 20px/1 'Noto Serif SC', 'Songti SC', serif; letter-spacing: 0.1em; }
-.brand-divider { height: 21px; border-left: 1px solid rgba(235, 231, 213, 0.38); margin-left: 8px; }
-.brand-subtitle { color: var(--muted); font-size: 10px; letter-spacing: 0.24em; }
-.header-controls { display: flex; align-items: center; gap: 24px; margin-left: auto; }
 .place-nav { display: flex; gap: 5px; pointer-events: auto; }
 .place-nav a { padding: 8px 13px; color: var(--muted); border: 1px solid transparent; font-size: 12px; letter-spacing: 0.1em; text-decoration: none; white-space: nowrap; }
 .place-nav a:hover, .place-nav a[aria-current="page"] { color: var(--gold); border-color: rgba(213, 181, 126, 0.5); background: rgba(18, 39, 43, 0.5); }
@@ -114,11 +104,7 @@ main { position: relative; z-index: 3; pointer-events: none; }
 .clean-toggle[hidden] { display: none; }
 .clean-toggle:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
 .clean-icon { color: var(--gold); font-size: 17px; line-height: 0.6; }
-.immersive-toggle { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid rgba(232, 235, 218, 0.3); color: var(--ivory); background: rgba(18, 39, 43, 0.65); font-size: 10px; letter-spacing: 0.1em; white-space: nowrap; cursor: pointer; pointer-events: auto; transition: color 0.4s ease, border-color 0.4s ease, background 0.4s ease; }
-.immersive-toggle:hover { border-color: var(--gold); color: var(--gold); }
-.immersive-toggle:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
 #app.is-immersive .landmark-detail.is-pinned:not([hidden]) { pointer-events: auto; }
-.immersive-toggle::before { content: '◌'; color: var(--gold); font-size: 16px; line-height: 0.6; }
 
 #app.is-clean::before, #app.is-clean::after, #app.is-clean .grain,
 #app.is-clean .brand, #app.is-clean .place-nav, #app.is-clean .intro,
@@ -140,13 +126,11 @@ main { position: relative; z-index: 3; pointer-events: none; }
 #app.is-immersive .intro { animation: none; transform: translateX(-34px); }
 #app.is-immersive .trailhead-credit { transform: translateX(-34px); }
 #app.is-immersive .scene-caption, #app.is-immersive .view-nav { transform: translateX(34px); }
-#app.is-immersive .immersive-toggle { position: fixed; z-index: 1002; top: 24px; right: 6.3%; }
 #app.is-immersive .landmark-detail:not([hidden]) { position: fixed; z-index: 1001; width: min(220px, calc(100vw - 32px)); max-width: 220px; padding: 13px 15px; border: 1px solid rgba(211, 177, 122, 0.48); color: var(--ivory); background: rgba(13, 32, 37, 0.86); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25); pointer-events: none; }
 #app.is-immersive .landmark-detail h2 { margin: 5px 0 6px; font-size: 20px; }
 #app.is-immersive .landmark-detail p { margin-bottom: 8px; font-size: 11px; line-height: 1.6; }
 #app.is-immersive .landmark-detail small { margin-top: 8px; font-size: 8px; }
 #app.is-immersive .landmark-detail a { font-size: 9px; }
-#app.is-immersive .immersive-toggle::before { content: '×'; }
 .intro, .scene-caption, .trailhead-credit, .view-nav, .site-footer, .brand, .place-nav, .clean-toggle { transition: opacity 0.4s ease, transform 0.4s ease; }
 #app.is-trailheads .intro, #app.is-trailheads .scene-caption { display: none; }
 #app.is-landmark .intro, #app.is-landmark .scene-caption { display: none; }
@@ -193,32 +177,6 @@ main { position: relative; z-index: 3; pointer-events: none; }
 .poi-photo-credit { display: flex; flex-wrap: wrap; gap: 3px 8px; }
 .landmark-detail .poi-photo-empty, .scenic-content .poi-photo-empty { margin: 0; padding: 10px 0; color: var(--muted); font-size: 10px; }
 
-main { height: calc(100% - 182px); }
-
-.intro {
-  position: absolute;
-  top: clamp(86px, 13vh, 170px);
-  left: 9.3%;
-  pointer-events: auto;
-  animation: reveal 1s 0.15s both;
-}
-.eyebrow { color: #d9c8a4; font-size: 10px; font-weight: 600; letter-spacing: 0.25em; white-space: nowrap; }
-.eyebrow-line { display: inline-block; width: 25px; border-top: 1px solid var(--gold); vertical-align: middle; margin: 0 11px 3px 0; }
-.eyebrow-dot { margin: 0 9px; font-size: 7px; }
-h1 {
-  margin: 23px 0 0 -8px;
-  color: #f5f0e1;
-  font: 500 clamp(84px, 8.1vw, 132px)/1.14 'Noto Serif SC', 'Songti SC', serif;
-  letter-spacing: 0.12em;
-  text-shadow: 0 12px 48px rgba(0, 0, 0, 0.17);
-}
-h1 span { display: inline-block; transform: translateY(25px); }
-.english-title { margin: 36px 0 0; color: var(--gold); font-size: 11px; font-weight: 600; letter-spacing: 0.37em; }
-.intro-copy { margin: 50px 0 0; font: 400 clamp(17px, 1.4vw, 21px)/1.95 'Noto Serif SC', 'Songti SC', serif; letter-spacing: 0.09em; }
-.intro-caption { display: inline-block; margin-top: 30px; color: #a9b7b0; font-size: 11px; letter-spacing: 0.14em; }
-#app.is-west-lake .intro { top: clamp(60px, 9vh, 130px); }
-#app.is-west-lake .intro-copy { margin-top: 28px; }
-#app.is-west-lake .intro-caption { margin-top: 20px; }
 .scene-caption {
   position: absolute;
   top: 35%;
@@ -234,16 +192,6 @@ h1 span { display: inline-block; transform: translateY(25px); }
 .scene-caption span:not(.caption-cross) { color: var(--gold); }
 .caption-cross { color: var(--gold); font-size: 18px; line-height: 1; }
 
-.view-nav {
-  position: absolute;
-  right: 9.2%;
-  bottom: 40px;
-  width: 235px;
-  pointer-events: auto;
-  animation: reveal 0.9s 0.38s both;
-}
-.view-nav-heading { display: flex; align-items: center; gap: 9px; margin-bottom: 18px; color: var(--gold); font-size: 10px; font-weight: 600; letter-spacing: 0.17em; }
-.view-nav-heading i { flex: 1; border-top: 1px solid rgba(213, 181, 126, 0.48); }
 .view-group-heading { display: flex; align-items: center; gap: 9px; margin: 14px 0 8px; color: var(--gold); font-size: 9px; letter-spacing: 0.15em; }
 .view-group-heading i { flex: 1; border-top: 1px solid rgba(213, 181, 126, 0.34); }
 .view-group { margin: 13px 0 0; }
@@ -257,39 +205,12 @@ h1 span { display: inline-block; transform: translateY(25px); }
 .view-group summary:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
 .view-group-trailheads summary::after { content: '⌂'; order: 0; color: #9bd6c1; font-size: 12px; }
 .view-group-hill-sights summary::after { content: '○'; order: 0; color: #e7ad82; font-size: 10px; }
-.view-landmarks .view-button { height: 37px; }
-.view-landmarks .view-button > span:nth-child(2) { font-size: 13px; }
-.view-button {
-  width: 100%;
-  height: 53px;
-  padding: 0 2px;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  color: rgba(241, 239, 229, 0.62);
-  background: transparent;
-  border: 0;
-  border-top: 1px solid var(--line);
-  text-align: left;
-  cursor: pointer;
-  transition: color 0.25s ease, padding 0.25s ease;
-}
-.view-button:last-child { border-bottom: 1px solid var(--line); }
-.view-button:hover,
-.view-button:focus-visible,
-.view-button.is-active { color: var(--ivory); padding-left: 8px; }
-.view-button:focus-visible,
 .motion-toggle:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
-.view-no { color: var(--gold); font-size: 10px; letter-spacing: 0.14em; }
-.view-button > span:nth-child(2) { font: 400 15px/1 'Noto Serif SC', 'Songti SC', serif; letter-spacing: 0.08em; }
-.view-arrow { margin-left: auto; opacity: 0; color: var(--gold); transition: opacity 0.25s ease; }
-.view-button:hover .view-arrow, .view-button.is-active .view-arrow { opacity: 1; }
+.view-arrow { opacity: 0; color: var(--atlas-gold); transition: opacity 0.25s ease; }
+.view-button:is(:hover, :focus-visible, .is-active) .view-arrow { opacity: 1; }
 
 /* West Lake has four landmark groups and a longer route legend. Keep the
    expanded desktop panel contained without changing Huangshan's layout. */
-#app.is-west-lake .view-nav { max-height: calc(100vh - 238px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(211, 177, 122, 0.55) transparent; }
-#app.is-west-lake .view-nav::-webkit-scrollbar { width: 4px; }
-#app.is-west-lake .view-nav::-webkit-scrollbar-thumb { background: rgba(211, 177, 122, 0.55); }
 #app.is-west-lake .view-attractions-heading { margin-top: 15px; }
 #app.is-west-lake .trailhead-credit .route-legend { max-width: 300px; }
 #app.is-west-lake .trailhead-credit .route-legend li { white-space: normal; }
@@ -316,76 +237,13 @@ h1 span { display: inline-block; transform: translateY(25px); }
 .scenic-hotspot.is-hill-sight:hover span, .scenic-hotspot.is-hill-sight:focus-visible span, .scenic-hotspot.is-hill-sight.is-active span { opacity: 1; visibility: visible; }
 .scenic-hotspot.is-hill-sight[data-importance="3"] span { opacity: 1; visibility: visible; }
 
-@media (min-width: 651px) {
-  #app.is-west-lake .view-nav { padding: 12px 10px; background: rgba(13, 32, 37, 0.72); border: 1px solid var(--line); }
-  #app.is-west-lake .view-main .view-button { height: 42px; }
-  #app.is-west-lake .view-attractions .view-button { height: 30px; }
-  #app.is-west-lake .view-group .view-button,
-  #app.is-west-lake .view-main .view-button {
-    display: grid;
-    grid-template-columns: 24px minmax(0, 1fr) 16px;
-    column-gap: 5px;
-    padding-left: 2px;
-    padding-right: 2px;
-  }
-  #app.is-west-lake .view-group .view-button:hover,
-  #app.is-west-lake .view-group .view-button:focus-visible,
-  #app.is-west-lake .view-group .view-button.is-active,
-  #app.is-west-lake .view-main .view-button:hover,
-  #app.is-west-lake .view-main .view-button:focus-visible,
-  #app.is-west-lake .view-main .view-button.is-active { padding-left: 8px; }
-  #app.is-west-lake .view-group .view-button > span:nth-child(2),
-  #app.is-west-lake .view-main .view-button > span:nth-child(2) {
-    min-width: 0;
-    overflow: visible;
-    white-space: nowrap;
-  }
-  #app.is-west-lake .view-group .view-button > span:nth-child(2) { font-size: 12px; }
-  #app.is-west-lake .view-button .view-arrow { margin-left: 0; justify-self: end; }
-}
-
-.site-footer {
-  height: 84px;
-  margin: 0 6.3%;
-  display: flex;
-  align-items: center;
-  gap: 42px;
-  border-top: 1px solid var(--line);
-  color: #abb9b3;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-}
-.interaction-hint { display: flex; align-items: center; gap: 13px; white-space: nowrap; }
-.interaction-hint b { color: var(--gold); margin: 0 6px; font-weight: 400; }
-.hint-icon { width: 29px; height: 29px; display: grid; place-items: center; border: 1px solid rgba(226, 228, 210, 0.3); border-radius: 50%; color: #e9e8d5; font-size: 17px; font-weight: 300; }
-.motion-toggle { display: flex; align-items: center; gap: 9px; padding: 8px 0; color: #abb9b3; background: none; border: 0; cursor: pointer; pointer-events: auto; white-space: nowrap; font-size: 11px; letter-spacing: 0.1em; }
-.motion-toggle:hover { color: var(--ivory); }
-.motion-indicator { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); }
-.motion-toggle[aria-pressed="false"] .motion-indicator { background: #60736f; box-shadow: none; }
-.toggle-state { margin-left: 6px; color: var(--gold); font-size: 10px; }
-.motion-toggle[aria-pressed="false"] .toggle-state { color: #82928d; }
-.light-status { margin-left: auto; color: var(--gold); font-size: 10px; white-space: nowrap; }
-.footer-credit { margin-left: auto; font-size: 9px; letter-spacing: 0.16em; white-space: nowrap; }
-.footer-credit span { margin-left: 15px; }
-
 .scene-error { position: absolute; z-index: 5; top: 50%; left: 50%; transform: translate(-50%, -50%); max-width: 320px; padding: 20px; color: var(--ivory); background: #182b31; border: 1px solid var(--gold); text-align: center; }
 .scene-error[hidden] { display: none; }
 
 @keyframes reveal { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 
-@media (max-width: 1100px) {
-  .footer-credit { display: none; }
-}
-
 @media (max-width: 900px) {
-  .brand-subtitle, .brand-divider, .footer-credit, .scene-caption { display: none; }
-  .site-header { height: 76px; }
-  main { height: calc(100% - 145px); }
-  .intro { left: 7%; top: 8%; }
-  h1 { font-size: clamp(75px, 12vw, 108px); }
-  .intro-copy { margin-top: 32px; }
-  .view-nav { right: 7%; bottom: 28px; width: 210px; }
-  .site-footer { height: 69px; }
+  .scene-caption { display: none; }
 }
 
 @media (max-width: 650px) {
@@ -394,7 +252,6 @@ h1 span { display: inline-block; transform: translateY(25px); }
   .trailhead-text small { font-size: 8px; }
   .trailhead-credit { top: 86px; left: 9%; font-size: 10px; }
   #app.is-west-lake .trailhead-credit { top: 20px; padding: 9px; background: rgba(13, 32, 37, 0.85); border: 1px solid var(--line); }
-  #app.is-immersive .immersive-toggle { top: 18px; right: 9%; padding: 8px 9px; font-size: 9px; }
   .landmark-detail { top: 86px; left: 9%; max-width: 190px; max-height: calc(100dvh - 360px); }
   .landmark-detail h2 { margin-top: 9px; font-size: 27px; }
   .landmark-detail p { font-size: 10px; line-height: 1.6; }
@@ -402,48 +259,15 @@ h1 span { display: inline-block; transform: translateY(25px); }
   #app { min-height: 680px; }
   #app::before { background: linear-gradient(180deg, rgba(12, 29, 34, 0.61), transparent 39%, rgba(9, 26, 30, 0.7)); }
   #app::after { inset: 10px; }
-  .site-header, .site-footer { margin: 0 7%; }
-  .site-header { height: 66px; }
-  .brand { gap: 9px; }
-  .brand-mark { width: 30px; height: 30px; font-size: 19px; }
-  .brand-name { display: none; }
   .header-controls { gap: 10px; }
   .place-nav { gap: 2px; }
   .place-nav a { padding: 7px 7px; font-size: 10px; }
   .clean-toggle { padding: 8px 9px; font-size: 9px; }
-  main { height: calc(100% - 132px); }
-  .intro { left: 9%; top: 7%; }
-  .eyebrow { font-size: 8px; letter-spacing: 0.15em; }
-  .eyebrow-line { width: 14px; margin-right: 5px; }
-  .eyebrow-dot { margin: 0 5px; }
-  h1 { margin-top: 12px; margin-left: -5px; font-size: clamp(67px, 17vw, 92px); }
-  h1 span { transform: translateY(12px); }
-  .english-title { margin-top: 19px; font-size: 9px; letter-spacing: 0.23em; }
-  .intro-copy { margin-top: 22px; font-size: 14px; line-height: 1.8; }
-  #app.is-west-lake .intro { top: 7%; }
-  #app.is-west-lake .intro-copy { margin-top: 14px; font-size: 12px; }
-  #app.is-west-lake .intro-caption { margin-top: 13px; }
-  .intro-caption { margin-top: 13px; font-size: 9px; }
-  .view-nav { left: 9%; right: 9%; bottom: 21px; width: auto; }
-  #app.is-west-lake .view-nav { max-height: none; overflow: visible; }
-  .view-nav-heading { margin-bottom: 6px; font-size: 8px; }
-  .view-main { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  #app.is-west-lake .view-main { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .view-main .view-button { height: 36px; justify-content: center; gap: 0; padding: 0 2px; border-bottom: 1px solid var(--line); }
-  .view-main .view-button:hover, .view-main .view-button:focus-visible, .view-main .view-button.is-active { padding-left: 2px; }
-  .view-main .view-no, .view-main .view-arrow { display: none; }
-  .view-main .view-button > span:nth-child(2) { font-size: 10px; white-space: nowrap; }
   .view-group-heading { margin: 7px 0 5px; font-size: 8px; }
   .view-group { margin: 2px 0 0; }
   .view-group summary { min-height: 24px; padding: 4px 0; font-size: 8px; gap: 5px; }
   .view-group summary b { font-size: 6px; }
   .view-group summary i { font-size: 11px; }
-  .view-landmarks { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; }
-  .view-landmarks::-webkit-scrollbar { display: none; }
-  .view-landmarks .view-button { flex: none; width: auto; height: 32px; padding: 0 8px; border: 1px solid var(--line); background: rgba(13, 32, 37, 0.62); }
-  .view-landmarks .view-button:hover, .view-landmarks .view-button:focus-visible, .view-landmarks .view-button.is-active { padding-left: 8px; border-color: var(--gold); }
-  .view-landmarks .view-no, .view-landmarks .view-arrow { display: none; }
-  .view-landmarks .view-button > span:nth-child(2) { font-size: 10px; white-space: nowrap; }
   .is-route-view .scenic-hotspot.is-attraction span,
   .is-route-view .scenic-hotspot.label-below span { opacity: 0; visibility: hidden; }
   .is-route-view .scenic-hotspot.is-attraction:hover span,
@@ -458,14 +282,6 @@ h1 span { display: inline-block; transform: translateY(25px); }
   #app.is-west-lake .trailhead-credit .route-legend li small { max-width: 245px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #app.is-hiking-view .route-legend li small { display: none; }
   #app.is-west-lake .trailhead-credit small { max-width: 255px; }
-  .site-footer { height: 66px; justify-content: space-between; gap: 8px; font-size: 9px; }
-  .interaction-hint { gap: 7px; letter-spacing: 0.04em; }
-  .interaction-hint b { margin: 0 2px; }
-  .hint-icon { width: 23px; height: 23px; font-size: 13px; }
-  .motion-toggle { font-size: 9px; gap: 5px; letter-spacing: 0; }
-  .toggle-state { margin-left: 2px; }
-  .interaction-hint > span:last-child { display: none; }
-  .light-status { font-size: 9px; letter-spacing: 0; }
 }
 
 
@@ -479,28 +295,35 @@ h1 span { display: inline-block; transform: translateY(25px); }
 #app.is-scenic > .site-header, #app.is-scenic > main, #app.is-scenic > .site-footer { visibility: hidden; }
 #app.is-scenic::before { background: linear-gradient(180deg, rgba(10, 29, 32, 0.35), transparent 22%, transparent 75%, rgba(10, 29, 32, 0.4)); }
 .scenic-ui { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
-.scenic-header { position: absolute; top: 26px; left: 4%; right: 4%; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .scenic-header > div { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; }
+.scenic-header-actions { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; pointer-events: auto; }
 .scenic-header span, .scenic-kicker { color: var(--gold); font-size: 10px; letter-spacing: 0.16em; }
 .scenic-header h1 { margin: 6px 0 0; font: 500 27px/1.3 'Noto Serif SC', serif; letter-spacing: 0.18em; }
 .scenic-back, .scenic-reset { pointer-events: auto; padding: 11px 16px; border: 1px solid var(--line); background: rgba(17, 39, 41, 0.85); color: var(--ivory); cursor: pointer; font-size: 12px; }
-.scenic-back:hover, .scenic-reset:hover, .scenic-hotspots button:hover { border-color: var(--gold); }
-.scenic-back:focus-visible, .scenic-reset:focus-visible, .scenic-hotspots button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-.scenic-content { position: absolute; right: 4%; bottom: 95px; width: 290px; max-height: calc(100dvh - 190px); overflow-y: auto; padding: 20px; border: 1px solid rgba(211, 177, 122, 0.35); background: rgba(13, 34, 37, 0.92); pointer-events: auto; }
+.scenic-back:hover, .scenic-reset:hover { border-color: var(--gold); }
+.scenic-back:focus-visible, .scenic-reset:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.scenic-content { padding: 14px; border: 1px solid rgba(211, 177, 122, 0.35); background: rgba(13, 34, 37, 0.92); pointer-events: auto; }
 .scenic-content h2 { margin: 10px 0; font: 500 25px/1.3 'Noto Serif SC', serif; letter-spacing: 0.08em; }
 .scenic-content p { margin: 0 0 12px; color: #d6dfd6; font-size: 12px; line-height: 1.8; }
 .scenic-content a { color: var(--gold); font-size: 10px; text-decoration: none; }
-.scenic-hotspots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 17px; }
-.scenic-hotspots button { padding: 9px 6px; border: 1px solid var(--line); color: var(--ivory); background: transparent; cursor: pointer; font-size: 11px; white-space: nowrap; }
-.scenic-hotspots button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); background: rgba(211, 177, 122, 0.08); }
-.scenic-footer { position: absolute; left: 4%; right: 4%; bottom: 30px; display: flex; gap: 20px; justify-content: space-between; color: #c1d0c6; font-size: 10px; }
-.scenic-footer small { max-width: 370px; font-size: 10px; line-height: 1.5; text-align: right; }
+#scenic-note { display: block; margin-top: 9px; color: var(--atlas-muted); font-size: 10px; line-height: 1.6; }
 .scenic-loading { position: absolute; inset: 92px 0 0; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--ivory); background: rgba(13, 34, 37, 0.68); pointer-events: auto; }
 .scenic-loading p { max-width: 280px; padding: 0 20px; font-size: 14px; line-height: 1.7; text-align: center; }
 #app.is-entering-scenic .scenic-loading { inset: auto; bottom: 85px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 40px); padding: 4px 12px; background: rgba(13, 34, 37, 0.82); border: 1px solid var(--line); }
 .scenic-arrival-canvas { position: absolute; inset: 0; z-index: 1; opacity: 0; }
 .leifeng-hotspot-overlay { z-index: 2; opacity: 0; }
 #app.is-leaving-scenic .scenic-ui { opacity: 0; transition: opacity 1.1s ease-in-out; }
+#app.is-scenic-immersive .scenic-header > .scenic-back,
+#app.is-scenic-immersive .scenic-header > div,
+#app.is-scenic-immersive .scenic-header-actions .atlas-theme-toggle,
+#app.is-scenic-immersive .scenic-header-actions .scenic-reset,
+#app.is-scenic-immersive .scenic-content,
+#app.is-scenic-immersive .scenic-explore,
+#app.is-scenic-immersive .scenic-footer {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
 .leifeng-scene-hotspot span { opacity: 1; visibility: visible; }
 .jingci-scene-hotspot span { opacity: 1; visibility: visible; }
 .lingyin-scene-hotspot span,
@@ -510,20 +333,17 @@ h1 span { display: inline-block; transform: translateY(25px); }
 
 @media (max-width: 650px) {
   .jingci-scene-hotspot:not(.is-active):not(:hover):not(:focus-visible) span { opacity: 0; visibility: hidden; }
-  .scenic-header { top: 22px; left: 20px; right: 20px; gap: 8px; }
+  .scenic-header > div { top: 100%; width: 100%; }
+  .scenic-header-actions { gap: 5px; }
+  .scenic-header-actions .atlas-theme-swatch { display: none; }
   .scenic-header h1 { font-size: 21px; }
   .scenic-header span { font-size: 8px; letter-spacing: 0.05em; }
   .scenic-back, .scenic-reset { padding: 9px 10px; font-size: 11px; }
-  .scenic-content { left: 20px; right: 20px; bottom: 83px; width: auto; padding: 14px 16px; }
   .scenic-content h2 { margin: 7px 0; font-size: 21px; }
   .scenic-content p { margin-bottom: 8px; font-size: 11px; line-height: 1.6; }
   .scenic-content .poi-photo-media { aspect-ratio: auto; height: 110px; }
   .scenic-content .poi-photo-media img { object-fit: contain; }
-  .scenic-hotspots { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-top: 12px; }
-  .scenic-hotspots button { padding: 9px 2px; font-size: 9px; }
   .scenic-kicker { font-size: 8px; }
-  .scenic-footer { left: 20px; right: 20px; bottom: 22px; flex-direction: column; gap: 5px; font-size: 9px; }
-  .scenic-footer small { max-width: none; font-size: 8px; text-align: left; }
 }
 
 /* 景点名称保持纯白，仅用单层暗色阴影保证在地形上可读。 */
@@ -535,6 +355,7 @@ h1 span { display: inline-block; transform: translateY(25px); }
   display: block; opacity: 0.96; stroke: #17353a; stroke-width: 1.1; paint-order: stroke fill;
   filter: drop-shadow(0 1px 1px rgba(7, 22, 25, 0.72));
 }
+
 #app.is-west-lake .scenic-hotspot.west-lake-marker:is([data-presentation="dot"], [data-presentation="region"])::before { background: rgba(245, 240, 225, 0.22); }
 #app.is-west-lake .scenic-hotspot.west-lake-marker[data-presentation="dot"]::after {
   content: ''; position: absolute; width: 6px; height: 6px; border: 1px solid #17353a;
@@ -581,12 +402,8 @@ h1 span { display: inline-block; transform: translateY(25px); }
 #app::after { border-color: var(--atlas-line); }
 .site-header, .site-footer { border-color: var(--atlas-line); }
 .brand { color: var(--atlas-ink); }
-.brand:hover .brand-mark { color: var(--atlas-gold); border-color: var(--atlas-gold); }
-.brand:focus-visible, .clean-toggle:focus-visible, .immersive-toggle:focus-visible,
+.brand:focus-visible, .clean-toggle:focus-visible, .exhibit-immersive-button:focus-visible,
 .place-nav a:focus-visible { outline-color: var(--atlas-gold); }
-.brand-mark { border-color: var(--atlas-line); color: var(--atlas-ink); }
-.brand-divider { border-color: var(--atlas-line); }
-.brand-subtitle, .site-footer, .interaction-hint, .motion-toggle { color: var(--atlas-muted); }
 .place-nav a { color: var(--atlas-muted); }
 .place-nav a:hover, .place-nav a[aria-current="page"] {
   color: var(--atlas-gold);
@@ -600,16 +417,16 @@ html[data-atlas-theme="celadon"] #app .place-nav a[aria-current="page"] {
   background: var(--atlas-gold);
   color: var(--atlas-card);
 }
-.clean-toggle, .immersive-toggle {
+.clean-toggle {
   border-color: var(--atlas-line);
   color: var(--atlas-ink);
   background: var(--atlas-panel);
 }
-html[data-atlas-theme="celadon"] #app:not(.is-clean) .header-controls :is(.clean-toggle, .immersive-toggle, .atlas-theme-toggle) {
+html[data-atlas-theme="celadon"] #app:not(.is-clean) .header-controls :is(.clean-toggle, .atlas-theme-toggle) {
   background: color-mix(in srgb, var(--atlas-card) 45%, transparent);
 }
-.clean-toggle:hover, .immersive-toggle:hover { border-color: var(--atlas-gold); color: var(--atlas-gold); }
-.clean-icon, .immersive-toggle::before { color: var(--atlas-gold); }
+.clean-toggle:hover { border-color: var(--atlas-gold); color: var(--atlas-gold); }
+.clean-icon { color: var(--atlas-gold); }
 
 .intro, .landmark-detail, .trailhead-credit { color: var(--atlas-ink); }
 .eyebrow, .landmark-kicker, .trailhead-credit strong span { color: var(--atlas-gold); }
@@ -624,25 +441,12 @@ h1 { color: var(--atlas-ink); text-shadow: 0 12px 36px color-mix(in srgb, var(--
 .poi-photo-media { background: rgba(35, 62, 52, 0.12); }
 .poi-photo-status, .poi-photo figcaption { color: var(--atlas-muted); }
 
-.view-nav-heading, .view-group-heading, .view-group summary, .view-no { color: var(--atlas-gold); }
-.view-nav-heading i, .view-group-heading i, .view-group summary::before { border-color: var(--atlas-line); }
+.view-group-heading, .view-group summary { color: var(--atlas-gold); }
+.view-group-heading i, .view-group summary::before { border-color: var(--atlas-line); }
 .view-group summary b { color: var(--atlas-gold); }
 .view-group-trailheads summary::after { color: #527a61; }
 .view-group-hill-sights summary::after { color: #9b6b3e; }
-.view-button { color: var(--atlas-muted); border-color: var(--atlas-line); }
-.view-button:hover, .view-button:focus-visible, .view-button.is-active { color: var(--atlas-ink); }
-.view-button.is-active > span:nth-child(2) { font-weight: 500; }
-.view-button:focus-visible, .motion-toggle:focus-visible { outline-color: var(--atlas-gold); }
-.view-arrow { color: var(--atlas-gold); }
-#app.is-west-lake .view-nav { background: var(--atlas-panel); border-color: var(--atlas-line); scrollbar-color: var(--atlas-line) transparent; }
-#app.is-west-lake .view-nav::-webkit-scrollbar-thumb { background: var(--atlas-line); }
-html[data-atlas-theme="celadon"] #app.is-west-lake .view-nav {
-  --atlas-line: color-mix(in srgb, #9bb0a6 52%, transparent);
-  background: color-mix(in srgb, var(--atlas-card) 76%, transparent);
-}
 
-.hint-icon { border-color: var(--atlas-line); color: var(--atlas-ink); }
-.interaction-hint b, .light-status, .toggle-state { color: var(--atlas-gold); }
 .motion-toggle:hover { color: var(--atlas-ink); }
 .motion-toggle[aria-pressed="false"] .motion-indicator { background: #8c968d; }
 .motion-toggle[aria-pressed="false"] .toggle-state { color: var(--atlas-muted); }
@@ -662,15 +466,11 @@ html[data-atlas-theme="celadon"] #app.is-west-lake .view-nav {
   background: var(--atlas-panel);
   color: var(--atlas-ink);
 }
-.scenic-back:hover, .scenic-reset:hover, .scenic-hotspots button:hover { border-color: var(--atlas-gold); }
+.scenic-back:hover, .scenic-reset:hover { border-color: var(--atlas-gold); }
 .scenic-content { border-color: var(--atlas-line); background: var(--atlas-panel); box-shadow: 0 14px 32px rgba(35, 62, 52, 0.1); }
 .scenic-content h2 { color: var(--atlas-ink); }
 .scenic-content p { color: var(--atlas-muted); }
 .scenic-content a { color: var(--atlas-gold); }
-.scenic-hotspots button { border-color: var(--atlas-line); color: var(--atlas-ink); }
-.scenic-hotspots button[aria-pressed="true"] { border-color: var(--atlas-gold); color: var(--atlas-gold); background: color-mix(in srgb, var(--atlas-gold) 12%, transparent); }
-.scenic-footer { align-items: start; color: var(--atlas-ink); }
-.scenic-footer > :is(span, small) { padding: 4px 7px; background: var(--atlas-panel); }
 .scenic-loading { color: var(--atlas-ink); background: var(--atlas-panel); }
 #app.is-entering-scenic .scenic-loading { background: var(--atlas-panel); border-color: var(--atlas-line); }
 
@@ -679,21 +479,23 @@ html[data-atlas-theme="celadon"] #app.is-west-lake .view-nav {
 #app.is-clean .clean-icon { color: var(--atlas-gold); }
 #app.is-immersive .landmark-detail:not([hidden]) { border-color: var(--atlas-line); color: var(--atlas-ink); background: var(--atlas-panel); box-shadow: 0 12px 30px rgba(35, 62, 52, 0.12); }
 #app.is-immersive .landmark-detail p { color: var(--atlas-muted); }
-#app.is-immersive .immersive-toggle { background: var(--atlas-panel); }
 
 @media (max-width: 650px) {
-  .header-controls { gap: 6px; }
+  #app .header-controls { gap: 6px; }
   .place-nav a { padding-inline: 5px; }
-  .header-controls :is(.clean-toggle, .immersive-toggle) { gap: 5px; padding-inline: 7px; font-size: 9px; }
+  .header-controls .clean-toggle { gap: 4px; padding-inline: 6px; font-size: 9px; }
+  .header-controls .atlas-theme-toggle { width: 34px; justify-content: center; }
+  .header-controls .atlas-theme-swatch { display: none; }
   #app.is-west-lake .trailhead-credit { background: var(--atlas-panel); border-color: var(--atlas-line); }
-  .view-landmarks .view-button { background: var(--atlas-panel); border-color: var(--atlas-line); }
-  .view-landmarks .view-button:hover, .view-landmarks .view-button:focus-visible, .view-landmarks .view-button.is-active { border-color: var(--atlas-gold); }
 }
 
 @media (max-width: 360px) {
-  .site-header { margin-inline: 5%; }
-  .header-controls { gap: 4px; }
-  .header-controls .atlas-theme-toggle { padding-inline: 5px; }
-  .header-controls .atlas-theme-swatch { display: none; }
-  .header-controls .clean-icon, .header-controls .immersive-toggle::before { display: none; }
+  #app .header-controls { gap: 4px; }
+  .header-controls .atlas-theme-toggle { padding-inline: 3px; }
+  .header-controls .atlas-theme-toggle { width: 26px; }
+  .place-nav { gap: 0; }
+  .place-nav a { padding-inline: 2px; font-size: 9px; letter-spacing: 0.02em; }
+  #app .header-controls .clean-toggle { padding-inline: 4px; }
+  #app .place-nav { gap: 0; }
+  .header-controls .clean-icon { display: none; }
 }

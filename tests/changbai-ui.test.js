@@ -112,18 +112,6 @@ test('right-side sight controls focus sourced terrain positions and keep one act
   assert.equal(waterfall.classList.contains('is-active'), true);
 });
 
-test('mobile sight list exposes an accessible expandable panel', async (t) => {
-  const { ui, get } = setup(async () => ({ dispose() {} }));
-  t.after(() => ui.dispose());
-  const toggle = get('#changbai-sights-toggle');
-  assert.equal(toggle.getAttribute('aria-expanded'), null);
-  await toggle.emit('click');
-  assert.equal(toggle.getAttribute('aria-expanded'), 'true');
-  assert.equal(get('#changbai-view-nav').classList.contains('is-open'), true);
-  await toggle.emit('click');
-  assert.equal(toggle.getAttribute('aria-expanded'), 'false');
-});
-
 test('page lifecycle aborts pending loads and disposes late scenes', async () => {
   const pending = deferred();
   const lateScene = { disposeCalls: 0, dispose() { this.disposeCalls += 1; } };
@@ -172,7 +160,6 @@ test('page and scene keep the requested non-walking, source-free interaction bou
   assert.match(html, /西侧湖岸/);
   assert.match(html, /长白山景点与观察视角/);
   assert.match(html, /id="changbai-poi-list"/);
-  assert.match(html, /aria-controls="changbai-view-panel"/);
   assert.doesNotMatch(html, /来源|source|第一人称|瀑布/i);
   assert.match(scene, /setPixelRatio\(Math\.min\(window\.devicePixelRatio[^,]*,\s*1\.5\)\)/);
   assert.match(scene, /autoRotate\s*=\s*false/);

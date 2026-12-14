@@ -2,21 +2,29 @@ import { getScenicScene } from './scenic-scenes.js';
 import { createPOIPhoto } from '../shared/poi-photo.js';
 import scenicPhotos from '../content/scenic-photos.json' with { type: 'json' };
 import { createScenicHistory } from './scenic-history.js';
+import { mountExplorePanel } from '../shared/explore-panel.js';
 
 export function createScenicUI({ session, container, entryButton, window = globalThis.window }) {
   const app = document.querySelector('#app');
   const panel = document.querySelector('#scenic-ui');
   const back = document.querySelector('#scenic-back');
   const reset = document.querySelector('#scenic-reset');
+  const immersiveButton = document.querySelector('#scenic-immersive');
   const retry = document.querySelector('#scenic-retry');
   const loading = document.querySelector('#scenic-loading');
   const status = document.querySelector('#scenic-status');
   const card = document.querySelector('#scenic-content');
+  const explore = document.querySelector('#scenic-explore');
   const navigation = document.querySelector('#scenic-hotspots');
+  navigation.classList.add('exhibit-hotspots');
   const source = document.querySelector('#scenic-source');
   const showPhoto = createPOIPhoto(document.querySelector('#scenic-photo'), scenicPhotos);
   const worldPanels = [...document.querySelectorAll('.site-header, main, .site-footer')];
-  let savedInert = [], revision = 0, isOpen = false, sceneId = null, returning = false;
+  const disposeExplorePanel = mountExplorePanel(explore, {
+    collapsed: window?.matchMedia?.('(max-width: 650px)').matches ?? false,
+    label: '景点信息',
+  });
+  let savedInert = [], revision = 0, isOpen = false, sceneId = null, returning = false, immersive = false;
   let content = null, hotspotButtons = [];
 
   function setContent(definition) {
@@ -24,10 +32,20 @@ export function createScenicUI({ session, container, entryButton, window = globa
     document.querySelector('#scenic-title').textContent = content.name;
     document.querySelector('#scenic-note').textContent = content.modelNote;
     navigation.setAttribute('aria-label', `${content.name}探索点`);
-    hotspotButtons = content.hotspots.map((item) => {
+    hotspotButtons = content.hotspots.map((item, index) => {
       const button = document.createElement('button');
       button.type = 'button';
-      button.textContent = item.name;
+      button.className = 'exhibit-nav-item';
+      const number = document.createElement('span');
+      number.className = 'exhibit-nav-number';
+      number.textContent = String(index + 1).padStart(2, '0');
+      const name = document.createElement('span');
+      name.textContent = item.name;
+      const arrow = document.createElement('span');
+      arrow.className = 'exhibit-nav-arrow';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '↗';
+      button.append(number, name, arrow);
       button.dataset.scenicHotspot = item.id;
       button.setAttribute('aria-pressed', 'false');
       button.addEventListener('click', () => session.activeScene?.selectHotspot(item.id));
@@ -49,6 +67,20 @@ export function createScenicUI({ session, container, entryButton, window = globa
     hotspotButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.scenicHotspot === id)));
   }
 
+  function setImmersive(value, { focus = true } = {}) {
+    immersive = value;
+    if (value) app.classList.add('is-scenic-immersive');
+    else app.classList.remove('is-scenic-immersive');
+    immersiveButton.setAttribute('aria-pressed', String(value));
+    immersiveButton.textContent = value ? '退出沉浸' : '沉浸式体验';
+    immersiveButton.hidden = !isOpen;
+    back.inert = value;
+    reset.inert = value;
+    card.inert = value;
+    explore.inert = value;
+    if (focus) immersiveButton.focus({ preventScroll: true });
+  }
+
   async function enter(id, { fromHistory = false } = {}) {
     if (!id || session.state.status === 'loading' || returning) return;
     const definition = getScenicScene(id);
@@ -63,10 +95,12 @@ export function createScenicUI({ session, container, entryButton, window = globa
       isOpen = true;
     }
     app.classList.add('is-scenic', 'is-entering-scenic');
+    setImmersive(false, { focus: false });
     container.inert = true;
     panel.hidden = false;
     loading.hidden = false;
     card.hidden = true;
+    explore.hidden = true;
     reset.hidden = true;
     retry.hidden = true;
     status.textContent = `正在飞向${content.name}…`;
@@ -81,6 +115,7 @@ export function createScenicUI({ session, container, entryButton, window = globa
       container.inert = false;
       loading.hidden = true;
       card.hidden = false;
+      explore.hidden = false;
       reset.hidden = false;
       showHotspot(null);
     } catch (error) {
@@ -96,6 +131,7 @@ export function createScenicUI({ session, container, entryButton, window = globa
   function finishExit() {
     if (!isOpen) return;
     isOpen = false;
+    setImmersive(false, { focus: false });
     panel.hidden = true;
     app.classList.remove('is-scenic', 'is-entering-scenic', 'is-leaving-scenic');
     container.inert = false;
@@ -136,12 +172,18 @@ export function createScenicUI({ session, container, entryButton, window = globa
   const onRetry = () => enter(sceneId, { fromHistory: true });
   const onReset = () => session.activeScene?.resetView();
   const onKey = (event) => {
-    if (isOpen && event.key === 'Escape') { event.preventDefault(); exit(); }
+    if (isOpen && event.key === 'Escape') {
+      event.preventDefault();
+      if (immersive) setImmersive(false);
+      else exit();
+    }
   };
   entryButton.addEventListener('click', onEntry);
   back.addEventListener('click', exit);
   retry.addEventListener('click', onRetry);
   reset.addEventListener('click', onReset);
+  const onImmersive = () => setImmersive(!immersive);
+  immersiveButton.addEventListener('click', onImmersive);
   document.addEventListener('keydown', onKey);
   const scenicHistory = createScenicHistory({ window, onEnter: (id, options) => enter(id, options), onExit: (options) => exit(options) });
   scenicHistory.syncInitial();
@@ -157,7 +199,9 @@ export function createScenicUI({ session, container, entryButton, window = globa
       back.removeEventListener('click', exit);
       retry.removeEventListener('click', onRetry);
       reset.removeEventListener('click', onReset);
+      immersiveButton.removeEventListener('click', onImmersive);
       document.removeEventListener('keydown', onKey);
+      disposeExplorePanel();
       scenicHistory.dispose();
     },
   };

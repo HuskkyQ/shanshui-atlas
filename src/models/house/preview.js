@@ -3,11 +3,20 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { enableShiftPan } from '../../shared/scene-controls.js';
 import { createCompass } from '../../shared/compass.js';
+import { mountExplorePanel } from '../../shared/explore-panel.js';
+import { createExhibitFooter } from '../../shared/auto-roam.js';
 import { createHouseModel } from './model.js';
 import { SCENE_COLORS, watchSceneTheme } from '../../shared/scene-palette.js';
 
 function createPreview() {
-  const container = document.querySelector('#house-canvas');
+  const preview = document.querySelector('#house-preview');
+  const container = preview.querySelector('#house-canvas');
+  const immersiveButton = preview.querySelector('#house-immersive');
+  const brand = preview.querySelector('.exhibit-brand');
+  const main = preview.querySelector('.exhibit-main');
+  const panel = preview.querySelector('#house-explore');
+  const disposeExplore = mountExplorePanel(panel, { collapsed: window.matchMedia('(max-width: 650px)').matches });
+  const footer = createExhibitFooter(preview);
   const buttons = [...document.querySelectorAll('[data-house-view]')];
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(SCENE_COLORS.paper);
@@ -91,6 +100,22 @@ function createPreview() {
     renderer.setSize(width, height, false);
     setView(activeView);
   }
+  function setImmersive(value) {
+    preview.classList.toggle('is-immersive', value);
+    main.inert = value;
+    brand.inert = value;
+    immersiveButton.setAttribute('aria-pressed', String(value));
+    immersiveButton.textContent = value ? '退出沉浸' : '沉浸式体验';
+  }
+  const onImmersiveClick = () => setImmersive(immersiveButton.getAttribute('aria-pressed') !== 'true');
+  const onEscape = (event) => {
+    if (event.key !== 'Escape' || immersiveButton.getAttribute('aria-pressed') !== 'true') return;
+    event.preventDefault();
+    setImmersive(false);
+    immersiveButton.focus({ preventScroll: true });
+  };
+  immersiveButton.addEventListener('click', onImmersiveClick);
+  document.addEventListener('keydown', onEscape);
   const onView = (event) => setView(event.currentTarget.dataset.houseView);
   const onControlStart = () => buttons.forEach((button) => button.setAttribute('aria-pressed', 'false'));
   buttons.forEach((button) => button.addEventListener('click', onView));
@@ -113,9 +138,13 @@ function createPreview() {
     if (disposed) return;
     disposed = true;
     stopWatchingTheme();
+    disposeExplore();
+    footer.dispose();
     cancelAnimationFrame(frameId);
     observer.disconnect();
     buttons.forEach((button) => button.removeEventListener('click', onView));
+    immersiveButton.removeEventListener('click', onImmersiveClick);
+    document.removeEventListener('keydown', onEscape);
     controls.removeEventListener('start', onControlStart);
     removeShiftPan();
     controls.dispose();

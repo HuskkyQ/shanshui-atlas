@@ -109,10 +109,6 @@ export function createChangbaiUI({ document, window, createScene, loadScene = ()
     scene?.focusPOI?.(poi.id);
     selectButton(button, poi.description);
   }));
-  listen(get('#changbai-sights-toggle'), 'click', () => {
-    const open = get('#changbai-view-nav').classList.toggle('is-open');
-    get('#changbai-sights-toggle').setAttribute('aria-expanded', String(open));
-  });
   listen(get('#changbai-retry'), 'click', () => start());
   listen(window, 'pagehide', (event) => {
     stopScene();

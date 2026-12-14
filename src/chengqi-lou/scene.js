@@ -96,7 +96,7 @@ export function createScene(initialContext = {}) {
 
   function resize() {
     if (!mounted || !container.clientWidth || !container.clientHeight) return;
-    resizeSceneViewport({ container, camera, renderer, labels, immersive });
+    resizeSceneViewport({ container, camera, renderer, labels });
     if (viewIsControlled) moveTo(currentView(), false);
   }
 
@@ -143,7 +143,6 @@ export function createScene(initialContext = {}) {
   function setImmersive(value) {
     immersive = value;
     exhibitUI?.setImmersive(value);
-    resize();
   }
 
   function cancelTween() {

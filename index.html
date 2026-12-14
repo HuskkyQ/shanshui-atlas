@@ -7,18 +7,30 @@
     <style>
       html { --startup-paper: #e4ede8; --startup-ink: #183930; background: var(--startup-paper); }
       html[data-atlas-theme="inkstone"] { --startup-paper: #28292c; --startup-ink: #f3eee6; }
+      html[data-atlas-theme="vice-sunset"] { --startup-paper: #ffebda; --startup-ink: #442345; }
       body { margin: 0; }
       #scene-startup, html[data-scene-startup] .homepage { display: none; }
       html[data-scene-startup] #scene-startup {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
         display: grid;
         align-content: center;
         justify-items: center;
         gap: 12px;
-        min-height: 100svh;
+        background: var(--startup-paper);
         color: var(--startup-ink);
         font: 13px/1.6 'PingFang SC', system-ui, sans-serif;
         letter-spacing: 0.12em;
       }
+      html[data-scene-startup="model"] #scene-startup {
+        inset: 50% auto auto 50%;
+        z-index: 4;
+        transform: translate(-50%, -50%);
+        background: transparent;
+        pointer-events: none;
+      }
+      html[data-scene-startup="model"] #scene-startup a { display: none; }
       #scene-startup p { margin: 0; }
       #scene-startup a { color: var(--startup-ink); }
     </style>
@@ -26,12 +38,14 @@
       {
         let theme = 'celadon';
         try {
-          if (localStorage.getItem('atlas-theme') === 'inkstone') theme = 'inkstone';
+          const storedTheme = localStorage.getItem('atlas-theme');
+          if (storedTheme === 'inkstone' || storedTheme === 'vice-sunset') theme = storedTheme;
         } catch {
           // The theme remains usable for the current page when storage is unavailable.
         }
         document.documentElement.dataset.atlasTheme = theme;
-        if (theme === 'inkstone') document.querySelector('meta[name="theme-color"]').content = '#28292c';
+        document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement)
+          .getPropertyValue('--startup-paper').trim();
         const query = new URLSearchParams(location.search);
         if (query.get('place') || query.get('model') === 'house') {
           document.documentElement.setAttribute('data-scene-startup', '');

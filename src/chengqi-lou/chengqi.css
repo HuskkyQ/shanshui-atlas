@@ -16,8 +16,8 @@ button { font: inherit; }
 .chengqi-brand { display: flex; align-items: center; gap: 13px; color: #f5eee1; text-decoration: none; white-space: nowrap; }
 .chengqi-brand small { margin-left: 9px; color: #bdc4b5; font-size: 10px; letter-spacing: .16em; }
 .chengqi-mark { display: grid; width: 35px; height: 35px; place-items: center; border: 1px solid rgba(243, 220, 181, .64); font: 500 21px/1 'Noto Serif SC', serif; }
-.chengqi-control, .chengqi-explorer-head button, .chengqi-exit-immersive { padding: 9px 13px; border: 1px solid rgba(245, 238, 225, .33); color: #f5eee1; background: rgba(18, 48, 47, .72); cursor: pointer; white-space: nowrap; }
-.chengqi-control:hover, .chengqi-explorer-head button:hover, .chengqi-exit-immersive:hover { border-color: var(--atlas-gold); color: var(--atlas-gold); }
+.chengqi-explorer-head button { padding: 9px 13px; border: 1px solid rgba(245, 238, 225, .33); color: #f5eee1; background: rgba(18, 48, 47, .72); cursor: pointer; white-space: nowrap; }
+.chengqi-explorer-head button:hover { border-color: var(--atlas-gold); color: var(--atlas-gold); }
 .chengqi-main { display: flex; justify-content: space-between; height: calc(100% - 92px); padding: 7vh 6.3% 5vh; pointer-events: none; }
 .chengqi-intro { max-width: 360px; }
 .chengqi-eyebrow, .chengqi-detail-kicker { color: var(--atlas-gold); font-size: 10px; letter-spacing: .2em; }
@@ -30,9 +30,6 @@ button { font: inherit; }
 .chengqi-explorer-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--atlas-line); color: var(--atlas-gold); font: 12px 'Noto Serif SC', serif; }
 .chengqi-explorer-head span:last-child { display: flex; gap: 5px; }
 .chengqi-explorer-head button { padding: 5px 8px; font-size: 10px; }
-.chengqi-hotspots { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; margin-top: 4px; }
-.chengqi-hotspot-item { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 11px 0; border: 0; border-bottom: 1px solid rgba(245, 238, 225, .11); color: #d6ddce; background: transparent; text-align: left; white-space: nowrap; cursor: pointer; }
-.chengqi-hotspot-item:hover, .chengqi-hotspot-item[aria-pressed="true"] { color: var(--atlas-gold); }
 .chengqi-index { color: #94ad9c; font-size: 10px; letter-spacing: .12em; }
 .chengqi-detail { margin-top: 17px; padding: 15px 17px; border-left: 2px solid var(--atlas-gold); background: rgba(11, 33, 33, .79); box-shadow: 0 12px 28px rgba(0, 0, 0, .16); }
 .chengqi-detail-kicker { margin: 0 0 7px; font-size: 9px; }
@@ -50,7 +47,6 @@ button { font: inherit; }
 .chengqi-error { position: absolute; z-index: 5; top: 35%; left: 50%; padding: 24px; color: #f5eee1; background: rgba(11, 33, 33, .94); text-align: center; transform: translateX(-50%); }
 .chengqi-error button, .chengqi-error a { display: inline-block; margin: 8px; padding: 8px 12px; border: 1px solid var(--atlas-gold); color: var(--atlas-gold); background: transparent; text-decoration: none; cursor: pointer; }
 .chengqi-loading { position: absolute; z-index: 5; top: 48%; left: 50%; padding: 12px 20px; color: #f5eee1; background: #193b3be6; font: 13px 'Noto Serif SC', serif; transform: translate(-50%, -50%); }
-.chengqi-exit-immersive { position: fixed; z-index: 6; top: 24px; right: 6.3%; }
 #chengqi-app.is-immersive .chengqi-wash { opacity: 0; }
 #chengqi-app.is-immersive .chengqi-header { justify-content: flex-end; border-color: transparent; }
 #chengqi-app.is-immersive .chengqi-brand, #chengqi-app.is-immersive .chengqi-intro { opacity: 0; pointer-events: none; transform: translateX(-30px); }
@@ -61,16 +57,14 @@ button { font: inherit; }
 #chengqi-app.is-immersive.has-detail .chengqi-detail { display: block; }
 
 #chengqi-app { background: var(--atlas-scene-paper); color: var(--atlas-ink, #233e34); }
-.chengqi-control, .chengqi-explorer-head button, .chengqi-exit-immersive { border-color: var(--atlas-line, #d1c9b8); color: var(--atlas-ink, #233e34); background: var(--atlas-panel, rgba(250,247,238,.94)); }
+.chengqi-explorer-head button { border-color: var(--atlas-line, #d1c9b8); color: var(--atlas-ink, #233e34); background: var(--atlas-panel, rgba(250,247,238,.94)); }
 .chengqi-explorer { background: var(--atlas-panel, rgba(250,247,238,.94)); border: 1px solid var(--atlas-line, #d1c9b8); }
-.chengqi-hotspot-item { border-bottom-color: var(--atlas-line, #d1c9b8); color: var(--atlas-muted, #536259); }
 .chengqi-detail { background: var(--atlas-panel, rgba(250,247,238,.94)); color: var(--atlas-ink, #233e34); border-left-color: var(--atlas-gold, #79592d); }
 .chengqi-error, .chengqi-loading { color: var(--atlas-ink, #233e34); background: var(--atlas-panel, rgba(250,247,238,.94)); }
 .chengqi-brand, .chengqi-intro, .chengqi-explorer, .chengqi-wash { transition: opacity .45s ease, transform .45s ease; }
 @media (max-width: 650px) {
   .chengqi-header { height: 68px; margin: 0 5%; }
   .chengqi-brand small { display: none; }
-  .chengqi-control { padding: 7px 9px; font-size: 10px; }
   .chengqi-main { display: block; height: calc(100% - 68px); padding: 4vh 5% 3vh; }
   .chengqi-intro { max-width: 245px; }
   .chengqi-intro h1 { margin-top: 12px; font-size: 44px; }
@@ -78,13 +72,10 @@ button { font: inherit; }
   .chengqi-description, .chengqi-gesture { display: none; }
   .chengqi-explorer { position: absolute; right: 5%; bottom: 3vh; left: 5%; width: auto; }
   .chengqi-explorer-head { font-size: 11px; }
-  .chengqi-hotspots { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 2px; }
-  .chengqi-hotspot-item { flex: 0 0 auto; gap: 5px; padding: 8px 5px; border-bottom: 0; font-size: 11px; }
   .chengqi-detail { margin-top: 7px; padding: 10px 12px; }
   .chengqi-detail h2 { font-size: 18px; }
   .chengqi-detail p { font-size: 10px; line-height: 1.6; }
   .chengqi-detail a { margin-top: 6px; font-size: 9px; }
-  .chengqi-exit-immersive { top: 16px; right: 5%; }
   #chengqi-app.is-immersive .chengqi-explorer { right: 5%; bottom: 3vh; width: auto; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

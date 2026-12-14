@@ -34,6 +34,7 @@ export function createWalkControls({
   let pending = null;
   let state = locateSpawn();
   const pressed = new Set();
+  const touchDirections = new Set();
 
   function locateSpawn() {
     return navigation.locate(spawn.x, spawn.z, spawn.roadId) || {
@@ -50,6 +51,7 @@ export function createWalkControls({
 
   function clearKeys() {
     pressed.clear();
+    touchDirections.clear();
     if (drag && element.hasPointerCapture?.(drag.id)) element.releasePointerCapture(drag.id);
     drag = null;
   }
@@ -99,7 +101,7 @@ export function createWalkControls({
     useDragLook(generation);
   }
 
-  function enter() {
+  function enter({ touch = false } = {}) {
     if (disposed) return Promise.resolve(false);
     if (mode === 'walking' && (dragMode || (locked && document.pointerLockElement === element))) {
       return Promise.resolve(true);
@@ -115,7 +117,7 @@ export function createWalkControls({
     });
     pending = { generation, promise, resolve };
 
-    if (typeof element.requestPointerLock !== 'function') {
+    if (touch || typeof element.requestPointerLock !== 'function') {
       useDragLook(generation);
       return promise;
     }
@@ -170,10 +172,10 @@ export function createWalkControls({
     const frameSeconds = Math.min(Math.max(Number(dt) || 0, 0), MAX_FRAME_SECONDS);
     if (frameSeconds === 0) return;
 
-    const forward = Number(pressed.has('w') || pressed.has('arrowup'))
-      - Number(pressed.has('s') || pressed.has('arrowdown'));
-    const right = Number(pressed.has('d') || pressed.has('arrowright'))
-      - Number(pressed.has('a') || pressed.has('arrowleft'));
+    const direction = (letter, arrow) =>
+      Number(pressed.has(letter) || pressed.has(arrow) || touchDirections.has(arrow));
+    const forward = direction('w', 'arrowup') - direction('s', 'arrowdown');
+    const right = direction('d', 'arrowright') - direction('a', 'arrowleft');
     const inputLength = Math.hypot(forward, right);
     if (inputLength > 0) {
       const normalizedForward = forward / inputLength;
@@ -209,6 +211,12 @@ export function createWalkControls({
       mode,
       locked,
     };
+  }
+
+  function setDirection(direction, active) {
+    if (mode !== 'walking') return;
+    if (active) touchDirections.add(direction);
+    else touchDirections.delete(direction);
   }
 
   function onKeyDown(event) {
@@ -348,5 +356,5 @@ export function createWalkControls({
     }
   }
 
-  return { enter, exit, reset, update, dispose, getState };
+  return { enter, exit, reset, update, dispose, getState, setDirection };
 }

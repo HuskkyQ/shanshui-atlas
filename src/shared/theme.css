@@ -1,5 +1,4 @@
-/* Shared visual themes. The page keeps one structural system while the
-   exhibition atmosphere can move between celadon daylight and inkstone night. */
+/* Shared exhibition colors and surfaces. */
 :root {
   --atlas-paper: #e4ede8;
   --atlas-scene-paper: #bdcec7;
@@ -25,6 +24,30 @@ html[data-atlas-theme='inkstone'] {
   --atlas-line: #726d6b;
   --atlas-panel: rgba(52, 52, 56, 0.96);
   --atlas-accent-soft: #ba5748;
+}
+
+html[data-atlas-theme='vice-sunset'] {
+  --atlas-paper: #ffebda;
+  --atlas-scene-paper: #f19a96;
+  --atlas-card: #fff2e9;
+  --atlas-ink: #442345;
+  --atlas-muted: #684264;
+  --atlas-gold: #962350;
+  --atlas-line: #ce8d9b;
+  --atlas-panel: rgba(255, 237, 226, 0.96);
+  --atlas-accent-soft: #19716c;
+  --atlas-sunset-gradient: linear-gradient(125deg, #ffbe7b, #fa83a7 51%, #9262be);
+  --atlas-exhibit-wash:
+    linear-gradient(180deg, rgba(255, 235, 218, 0.96), rgba(255, 235, 218, 0.44) 14%, transparent 35%, transparent 81%, rgba(255, 235, 218, 0.74)),
+    linear-gradient(90deg, rgba(255, 235, 218, 0.84), rgba(255, 235, 218, 0.26) 19%, transparent 44%);
+}
+
+html[data-atlas-theme='vice-sunset'] :is(.home-brand-mark, .exhibit-mark, .atlas-theme-swatch) {
+  background: var(--atlas-sunset-gradient);
+}
+
+html[data-atlas-theme='vice-sunset'] .atlas-theme-swatch {
+  box-shadow: 0 0 0 1px var(--atlas-gold);
 }
 
 html,
@@ -112,7 +135,7 @@ html[data-atlas-theme='inkstone'] .atlas-theme-swatch { background: var(--atlas-
 .house-header-actions,
 .scenic-header-actions { display: flex; align-items: center; gap: 12px; }
 .scenic-header-actions { pointer-events: auto; }
-.is-immersive :is(.site-header, .exhibit-header) .atlas-theme-toggle { display: none; }
+.is-immersive > .exhibit-header .atlas-theme-toggle { display: none; }
 @media (max-width: 700px) {
   .atlas-theme-toggle { min-height: 30px; padding: 7px 8px; font-size: 9px; }
   :is(.header-controls, .scenic-header-actions, .exhibit-controls) .atlas-theme-name { display: none; }

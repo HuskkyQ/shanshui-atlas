@@ -12,7 +12,9 @@ function fixture({ reduced = false, daci = false } = {}) {
   document.defaultView = { performance: { now: () => now }, matchMedia: () => query };
   const children = [], elements = [];
   document.createElement = tag => {
+    const classes = new Set();
     const element = new EventTarget(); element.dataset = {}; element.attributes = {}; element.children = []; element.tagName = tag;
+    element.classList = { add: (...names) => names.forEach(name => classes.add(name)), remove: (...names) => names.forEach(name => classes.delete(name)), contains: name => classes.has(name) };
     element.setAttribute = (key, value) => { element.attributes[key] = value; };
     element.append = (...nodes) => element.children.push(...nodes);
     element.remove = () => { children.splice(children.indexOf(element), 1); };
@@ -20,7 +22,7 @@ function fixture({ reduced = false, daci = false } = {}) {
     return element;
   };
   const container = { ownerDocument: document, dataset: {},
-    parentElement: { append: element => children.push(element) },
+    parentElement: { ownerDocument: document, append: element => children.push(element) },
     append() { assert.fail('the switch must sit above the canvas stacking context'); },
   };
   const element = new EventTarget(); element.style = {}; element.clientWidth = 800; element.clientHeight = 600;
